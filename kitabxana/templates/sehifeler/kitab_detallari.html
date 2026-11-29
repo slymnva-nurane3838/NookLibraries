@@ -311,8 +311,10 @@
                 <div class="pdf-area">
 
                     {% if kitab.pdf_fayl %}
-                        <a href="{{ kitab.pdf_fayl.url }}"
-                           target="_blank" class="btn pri">
+                        <a href="/media/{{ kitab.pdf_fayl }}"
+                            target="_blank"
+                            rel="noopener"
+                            class="btn pri">
                             PDF-i oxu
                         </a>
                     {% else %}
