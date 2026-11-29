@@ -1,0 +1,284 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Janrlar | Nook Libraries</title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <style>
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(35, 25, 29, 0.55);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-box {
+            width: 90%;
+            max-width: 450px;
+            padding: 28px;
+            background: #f8f1f0;
+            border: 1px solid #e2d2d0;
+            border-radius: 14px;
+        }
+
+        .modal-box h2 {
+            color: #71363d;
+            margin-bottom: 15px;
+        }
+
+        .modal-box p {
+            color: #78646a;
+        }
+
+        .modal-box input,
+        .modal-box textarea {
+            width: 100%;
+            padding: 11px;
+            margin: 7px 0 16px;
+            border: 1px solid #d8c5c0;
+            border-radius: 8px;
+            background: #fffafa;
+            color: #49343a;
+        }
+
+        .modal-box label {
+            color: #71363d;
+            font-weight: 600;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .delete-btn {
+            background: #9b3038 !important;
+            color: white !important;
+        }
+
+        .edit-btn {
+            background: #71363d !important;
+            color: white !important;
+        }
+
+        .edit-btn {
+    background: #263b63 !important;
+    color: white !important;
+    border: 1px solid #263b63 !important;
+}
+
+.modal-actions .btn.ghost {
+    display: inline-block !important;
+    background: #eee5e1 !important;
+    color: #71363d !important;
+    border: 1px solid #d8c5c0 !important;
+    padding: 9px 16px !important;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+    </style>
+</head>
+
+<body>
+
+    <main class="ct" id="main">
+
+    {% if messages %}
+    {% for message in messages %}
+        <div style="
+            background: #e1f3e5;
+            color: #216b38;
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #b8dfc1;
+        ">
+            ✓ {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+
+        <div class="card">
+
+            <a href="{% url 'dashboard' %}" class="btn ghost">
+                ← Admin panelinə qayıt
+            </a>
+
+            <h1>Janrlar</h1>
+
+            <p>Kitabxanada qeydiyyatda olan janrlar</p>
+
+            <table>
+                <thead>
+                   <tr>
+                      <th>ID</th>
+                      <th>Janrın adı</th>
+                      <th>Təsvir</th>
+                      <th>Kitab sayı</th>
+                      <th>Əməliyyatlar</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for janr in janrlar %}
+                    <tr>
+                        <td>{{ janr.janr_id }}</td>
+                        <td>{{ janr.janr_adi }}</td>
+                        <td class="description-cell"> {{ janr.tesvir|default:"—" }} </td>
+                        <td><span class="pill p-info">{{ janr.kitab_sayi }}</span></td>
+
+                        <td>
+                            <div style="display:flex; gap:10px;">
+
+                                <button type="button"
+                                        class="btn pri edit-btn"
+                                        onclick="document.getElementById('edit-{{ janr.janr_id }}').style.display='flex'">
+                                    Redaktə et
+                                </button>
+
+                                <button type="button"
+                                        class="btn pri delete-btn"
+                                        onclick="document.getElementById('delete-{{ janr.janr_id }}').style.display='flex'">
+                                    Sil
+                                </button>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">Hələ janr əlavə edilməyib.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+        {% for janr in janrlar %}
+
+        <!-- Redaktə pəncərəsi -->
+        <div class="modal-bg" id="edit-{{ janr.janr_id }}">
+
+            <div class="modal-box">
+
+                <h2>Janrı redaktə et</h2>
+
+                <form method="POST"
+                      action="{% url 'janr_redakte' janr.janr_id %}">
+                    {% csrf_token %}
+
+                    <label>Janrın adı</label>
+                    <input type="text"
+                           name="janr_adi"
+                           value="{{ janr.janr_adi }}"
+                           required>
+
+                    <label>Təsvir</label>
+                    <textarea name="tesvir"
+                              rows="4">{{ janr.tesvir|default:"" }}</textarea>
+
+                    <div class="modal-actions">
+
+                        <button type="submit" class="btn pri edit-btn">
+                            Yadda saxla
+                        </button>
+
+                        <button type="button"
+                                class="btn ghost"
+                                onclick="document.getElementById('edit-{{ janr.janr_id }}').style.display='none'">
+                            Ləğv et
+                        </button>
+
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+<!-- Silmə pəncərəsi -->
+<div class="modal-bg" id="delete-{{ janr.janr_id }}">
+
+    <div class="modal-box">
+
+        {% if janr.kitab_var %}
+
+            <h2>Janrı silmək mümkün deyil!</h2>
+
+            <p>
+                <strong>{{ janr.janr_adi }}</strong>
+                janrına aid kitablar mövcuddur.
+                Əvvəlcə həmin kitabları başqa janra keçirməlisən.
+            </p>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="btn ghost"
+                        onclick="document.getElementById('delete-{{ janr.janr_id }}').style.display='none'">
+                    Bağla
+                </button>
+
+            </div>
+
+        {% else %}
+
+            <h2>Janrı silmək istəyirsən?</h2>
+
+            <p>
+                <strong>{{ janr.janr_adi }}</strong>
+                janrını silmək istədiyinə əminsən?
+            </p>
+
+            <div class="modal-actions">
+
+                <form method="POST"
+                      action="{% url 'janr_sil' janr.janr_id %}">
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn pri delete-btn">
+                        Bəli, sil
+                    </button>
+                </form>
+
+                <button type="button"
+                        class="btn ghost"
+                        onclick="document.getElementById('delete-{{ janr.janr_id }}').style.display='none'">
+                    Ləğv et
+                </button>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+        {% endfor %}
+
+    </main>
+
+</body>
+</html>

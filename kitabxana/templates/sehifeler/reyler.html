@@ -1,0 +1,168 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kitab rəyləri | Nook Libraries</title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <style>
+        .rey-sehife {
+            padding: 25px;
+            overflow: hidden;
+        }
+
+        .rey-sehife h1 {
+            margin-top: 25px;
+        }
+
+        .rey-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .rey-cedvel {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        .rey-cedvel th,
+        .rey-cedvel td {
+            padding: 14px 12px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .rey-cedvel th {
+            background: #f7f5f0;
+            white-space: nowrap;
+            color: #51483e;
+        }
+
+        .rey-metn {
+            min-width: 180px;
+            max-width: 300px;
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+
+        .rey-ulduz {
+            color: #d49b27;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .rey-sil {
+            background: #9b3038;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .rey-sil:hover {
+            background: #7e252d;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="ct" id="main">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="background:#e1f3e5;color:#216b38;padding:14px 20px;border-radius:10px;margin-bottom:20px;border:1px solid #b8dfc1;">
+                ✓ {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card rey-sehife">
+
+        <a href="{% url 'dashboard' %}" class="btn ghost">
+            ← Admin panelinə qayıt
+        </a>
+
+        <h1>Kitab rəyləri</h1>
+
+        <p>İstifadəçilərin kitablar haqqında yazdığı rəylər</p>
+
+        <div class="rey-scroll">
+            <table class="rey-cedvel">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>İstifadəçi</th>
+                        <th>Kitab</th>
+                        <th>Qiymət</th>
+                        <th>Rəy</th>
+                        <th>Tarix</th>
+                        <th>Əməliyyatlar</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for rey in reyler %}
+                    <tr>
+                        <td>{{ rey.id }}</td>
+
+                        <td>{{ rey.istifadeci.username }}</td>
+
+                        <td>{{ rey.kitab.kitab_adi }}</td>
+
+                        <td>
+                            <span class="rey-ulduz">
+                                ★ {{ rey.qiymet }}/5
+                            </span>
+                        </td>
+
+                        <td class="rey-metn">
+                            {{ rey.rey_metni|default:"Rəy mətni yoxdur." }}
+                        </td>
+
+                        <td style="white-space:nowrap;">
+                            {{ rey.oxunma_tarixi|date:"d.m.Y H:i" }}
+                        </td>
+
+                        <td>
+                            <form method="POST"
+                                  action="{% url 'admin_rey_sil' rey.id %}"
+                                  onsubmit="return confirm('Bu rəyi silmək istəyirsiniz?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="rey-sil">
+                                    Sil
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" style="text-align:center;padding:30px;">
+                            Hələ heç bir kitab rəyi yoxdur.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

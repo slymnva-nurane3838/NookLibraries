@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Qeydiyyat | Nook Libraries</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f4eee6 !important;
+            color: #292522;
+            font-family: Arial, sans-serif;
+        }
+
+        .register-box {
+            width: 420px;
+            max-width: 92%;
+            padding: 38px;
+            background-color: #fffdf9;
+            border: 1px solid #e5d8ca;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 27px;
+            font-weight: bold;
+            color: #477b55;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #625b55;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #8e0000;
+            margin-bottom: 25px;
+        }
+
+        form p {
+            margin-bottom: 17px;
+            color: #292522;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #292522;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #d8cec3;
+            background-color: #ffffff;
+            color: #292522;
+            outline: none;
+        }
+
+        form input:focus {
+            border-color: #477b55;
+        }
+
+        form ul {
+            color: #625b55;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #477b55;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #356442;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 23px;
+            color: #625b55;
+        }
+
+        a {
+            color: #356442;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .errorlist {
+            color: #b83232;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+
+        <div class="logo">Nook Libraries</div>
+        <div class="subtitle">Kitab dünyasına xoş gəlmisən</div>
+
+        <h2>Hesab yarat</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="submit-btn" type="submit">
+                Qeydiyyatdan keç
+            </button>
+        </form>
+
+        <div class="bottom-text">
+            Artıq hesabın var?
+            <a href="{% url 'giris' %}">Daxil ol</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Təklif və şikayətlər | Nook Libraries</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <style>
+        .teklif-sehife {
+            padding: 25px;
+            overflow: hidden;
+        }
+
+        .teklif-sehife h1 {
+            margin-top: 25px;
+            margin-bottom: 8px;
+        }
+
+        .teklif-sehife > p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .teklif-cedvel {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        .teklif-cedvel th,
+        .teklif-cedvel td {
+            padding: 15px 12px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .teklif-cedvel th {
+            background: #f7f5f0;
+            color: #51483e;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .teklif-cedvel td {
+            line-height: 1.6;
+        }
+
+        .teklif-mesaj {
+            min-width: 180px;
+            max-width: 280px;
+            overflow-wrap: anywhere;
+        }
+
+        .teklif-status-form {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            min-width: 145px;
+        }
+
+        .teklif-status-form select,
+        .cavab-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            background: white;
+            font: inherit;
+        }
+
+        .teklif-status-form button,
+        .cavab-form button {
+            padding: 9px 15px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .teklif-emeliyyat {
+            min-width: 230px;
+        }
+
+        .cavab-form {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .cavab-form textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .teklif-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        @media (max-width: 700px) {
+            .teklif-sehife {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="ct" id="main">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="background:#e1f3e5;color:#216b38;padding:14px 20px;border-radius:10px;margin-bottom:20px;border:1px solid #b8dfc1;">
+                ✓ {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card teklif-sehife">
+
+        <a href="{% url 'dashboard' %}" class="btn ghost">
+            ← Admin panelinə qayıt
+        </a>
+
+        <h1>Təklif və şikayətlər</h1>
+        <p>İstifadəçilərdən gələn təkliflər və şikayətlər</p>
+
+        <div class="teklif-scroll">
+            <table class="teklif-cedvel">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>İstifadəçi</th>
+                        <th>Mövzu</th>
+                        <th>Mesaj</th>
+                        <th>Tarix</th>
+                        <th>Status</th>
+                        <th>Cavab</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for teklif in teklifler %}
+                    <tr>
+                        <td>{{ teklif.id }}</td>
+
+                        <td>{{ teklif.istifadeci }}</td>
+
+                        <td>{{ teklif.movzu }}</td>
+
+                        <td class="teklif-mesaj">
+                            {{ teklif.mesaj }}
+                        </td>
+
+                        <td style="white-space:nowrap;">
+                            {{ teklif.tarix|date:"d.m.Y H:i" }}
+                        </td>
+
+                        <td>
+                            <form method="POST"
+                                  action="{% url 'teklif_status_deyis' teklif.id %}"
+                                  class="teklif-status-form">
+
+                                {% csrf_token %}
+
+                                <select name="status">
+                                    <option value="Gözləyir" {% if teklif.status == "Gözləyir" %}selected{% endif %}>
+                                        Gözləyir
+                                    </option>
+
+                                    <option value="Baxılır" {% if teklif.status == "Baxılır" %}selected{% endif %}>
+                                        Baxılır
+                                    </option>
+
+                                    <option value="Həll edildi" {% if teklif.status == "Həll edildi" %}selected{% endif %}>
+                                        Həll edildi
+                                    </option>
+                                </select>
+
+                                <button type="submit" class="btn pri">
+                                    Yenilə
+                                </button>
+                            </form>
+                        </td>
+
+                        <td class="teklif-emeliyyat">
+                            <form method="POST"
+                                  action="{% url 'teklif_cavabla' teklif.id %}"
+                                  class="cavab-form">
+
+                                {% csrf_token %}
+
+                                <textarea name="admin_cavabi"
+                                          placeholder="İstifadəçiyə cavab yaz...">{{ teklif.admin_cavabi|default_if_none:"" }}</textarea>
+
+                                <button type="submit" class="btn pri">
+                                    Cavabı göndər
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" style="text-align:center;padding:30px;">
+                            Hələ heç bir təklif və ya şikayət yoxdur.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

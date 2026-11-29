@@ -1,0 +1,436 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>İstifadəçilər | Nook Libraries</title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #f7f5ef;
+            color: #26372c;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #28543a;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: #777;
+            font-size: 14px;
+        }
+
+    
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #e5f2e7;
+            color: #28543a;
+        }
+
+        .table-box {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .table-header h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #315d40;
+        }
+
+        .search {
+            padding: 11px 14px;
+            width: 250px;
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search:focus {
+            border-color: #477b55;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 16px 13px;
+            text-align: left;
+            border-bottom: 1px solid #eceee8;
+            font-size: 14px;
+        }
+
+        th {
+            color: #315d40;
+            background: #f3f6f1;
+            font-weight: 600;
+        }
+
+        tr:hover td {
+            background: #fafbf8;
+        }
+
+        .admin {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #e2f1e4;
+            color: #287344;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .user {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #eeeeea;
+            color: #666;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .superadmin {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #e9e6f5;
+            color: #59478d;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .give-admin {
+            background: #315d40;
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .remove-admin {
+            background: #f5e5e2;
+            color: #a33b32;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .give-admin:hover {
+            background: #244832;
+        }
+
+        .remove-admin:hover {
+            background: #edd3cf;
+        }
+
+        .protected {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+        }
+
+        /* Əməliyyat düymələri */
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: nowrap;
+        }
+
+        .action-buttons form {
+            margin: 0;
+            display: inline-flex;
+        }
+
+        .action-buttons button {
+            white-space: nowrap;
+        }
+
+        /* Sil düyməsi */
+        .delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+            color: white;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .table-box {
+                padding: 14px;
+            }
+
+            .search {
+                width: 100%;
+            }
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <div>
+            <h1>İstifadəçilər</h1>
+            <p class="subtitle">
+                Nook Libraries qeydiyyatdan keçmiş istifadəçiləri
+            </p>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="btn ghost">
+             ← Admin panelinə qayıt
+        </a>
+    </div>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="table-box">
+
+        <div class="table-header">
+            <h2>İstifadəçi siyahısı</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="search"
+                placeholder="İstifadəçi axtar..."
+            >
+        </div>
+
+        <table id="usersTable">
+
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>İstifadəçi adı</th>
+                    <th>E-poçt</th>
+                    <th>Qeydiyyat tarixi</th>
+                    <th>Status</th>
+                    <th>Əməliyyat</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for istifadeci in istifadeciler %}
+
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+                        {{ istifadeci.username }}
+                    </td>
+
+                    <td>
+                        {{ istifadeci.email|default:"-" }}
+                    </td>
+
+                    <td>
+                        {{ istifadeci.date_joined|date:"d.m.Y" }}
+                    </td>
+
+                    <td>
+                        {% if istifadeci.is_superuser %}
+
+                            <span class="superadmin">
+                                Superadmin
+                            </span>
+
+                        {% elif istifadeci.is_staff %}
+
+                            <span class="admin">
+                                Admin
+                            </span>
+
+                        {% else %}
+
+                            <span class="user">
+                                İstifadəçi
+                            </span>
+
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        {% if istifadeci.is_superuser %}
+
+                            <span class="protected">
+                                Qorunan hesab
+                            </span>
+
+                        {% else %}
+
+                            <div class="action-buttons">
+
+                                <!-- Admin statusu -->
+                                <form method="POST"
+                                      action="{% url 'admin_status_deyis' istifadeci.id %}"
+                                      onsubmit="return confirm('Bu istifadəçinin admin statusunu dəyişmək istəyirsən?');">
+
+                                    {% csrf_token %}
+
+                                    {% if istifadeci.is_staff %}
+
+                                        <button type="submit" class="remove-admin">
+                                            Adminliyi geri al
+                                        </button>
+
+                                    {% else %}
+
+                                        <button type="submit" class="give-admin">
+                                            Admin et
+                                        </button>
+
+                                    {% endif %}
+
+                                </form>
+
+                                <!-- İstifadəçini sil -->
+                                {% if istifadeci != request.user %}
+
+                                    <form method="POST"
+                                          action="{% url 'istifadeci_sil' istifadeci.id %}"
+                                          onsubmit="return confirm('Bu istifadəçini silmək istədiyinizə əminsiniz?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit" class="delete-btn">
+                                            Sil
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="empty">
+                        Hələ istifadəçi yoxdur.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+
+    searchInput.addEventListener("input", function () {
+        const value = this.value.toLowerCase();
+
+        document.querySelectorAll("#usersTable tbody tr").forEach(function(row) {
+            row.style.display = row.innerText.toLowerCase().includes(value)
+                ? ""
+                : "none";
+        });
+    });
+</script>
+
+</body>
+</html>

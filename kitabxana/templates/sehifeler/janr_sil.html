@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Janrı sil | Nook Libraries</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+
+<body>
+
+    <main class="ct" id="main">
+
+        <div class="card">
+
+            <h1>Janrı silmək istəyirsən?</h1>
+
+            <p>
+                <strong>{{ janr.janr_adi }}</strong>
+                janrını silmək istəyirsən?
+            </p>
+
+            {% if kitab_var %}
+
+                <p style="color:#c0392b;">
+                    Bu janra aid kitablar mövcuddur.
+                    Əvvəlcə həmin kitabların janrını dəyişməlisən.
+                </p>
+
+                <a href="{% url 'janrlar' %}" class="btn ghost">
+                    Geri qayıt
+                </a>
+
+            {% else %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn pri"
+                            style="background:#9b3038;">
+                        Bəli, sil
+                    </button>
+
+                    <a href="{% url 'janrlar' %}" class="btn ghost">
+                        Xeyr, geri qayıt
+                    </a>
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

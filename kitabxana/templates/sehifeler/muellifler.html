@@ -1,0 +1,223 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Müəlliflər | Nook Libraries</title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <style>
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(35, 25, 29, 0.55);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-box {
+            width: 90%;
+            max-width: 450px;
+            padding: 28px;
+            background: #f8f1f0;
+            border: 1px solid #e2d2d0;
+            border-radius: 14px;
+        }
+
+        .modal-box h2 {
+            color: #71363d;
+            margin-bottom: 15px;
+        }
+
+        .modal-box p {
+            color: #78646a;
+        }
+
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .modal-actions form {
+            margin: 0;
+        }
+
+        .delete-btn {
+            background: #9b3038 !important;
+            color: white !important;
+        }
+
+        .cancel-btn {
+            display: inline-block !important;
+            background: #eee5e1 !important;
+            color: #71363d !important;
+            border: 1px solid #d8c5c0 !important;
+            padding: 9px 16px !important;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="ct" id="main">
+
+    {% if messages %}
+    {% for message in messages %}
+        <div style="
+            background: #e1f3e5;
+            color: #216b38;
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #b8dfc1;
+        ">
+            ✓ {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+    <div class="card">
+
+        <a href="{% url 'dashboard' %}" class="btn ghost">
+            ← Admin panelinə qayıt
+        </a>
+
+        <h1>Müəlliflər</h1>
+
+        <p>Kitabxanada qeydiyyatda olan müəlliflər</p>
+
+        <table>
+
+            <thead>
+                <tr>
+                   <th>ID</th>
+                   <th>Ad və soyad</th>
+                   <th>Kitab sayı</th>
+                   <th>Əməliyyatlar</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for muellif in muellifler %}
+                <tr>
+                    <td>{{ muellif.muellif_id }}</td>
+
+                    <td>{{ muellif.ad_soyad }}</td>
+
+                    <td><span class="pill p-info">{{ muellif.kitab_sayi }}</span></td>
+
+                    <td>
+                        <div style="display:flex; gap:10px; align-items:center;">
+
+                            <a
+                                href="{% url 'muellif_redakte' muellif.muellif_id %}"
+                                class="btn pri"
+                                style="background:#121b73; color:white;"
+                            >
+                                Redaktə et
+                            </a>
+
+                            <button
+                                type="button"
+                                class="btn pri delete-btn"
+                                onclick="document.getElementById('delete-{{ muellif.muellif_id }}').style.display='flex'"
+                            >
+                                Sil
+                            </button>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="4">Hələ müəllif əlavə edilməyib.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    {% for muellif in muellifler %}
+
+    <!-- Müəllif silmə modalı -->
+    <div class="modal-bg" id="delete-{{ muellif.muellif_id }}">
+
+        <div class="modal-box">
+
+            {% if muellif.kitab_var %}
+
+                <h2>Müəllifi silmək mümkün deyil!</h2>
+
+                <p>
+                    <strong>{{ muellif.ad_soyad }}</strong>
+                    müəllifinə aid kitablar mövcuddur.
+                    Əvvəlcə həmin kitabları başqa müəllifə keçirməlisən.
+                </p>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="btn ghost cancel-btn"
+                        onclick="document.getElementById('delete-{{ muellif.muellif_id }}').style.display='none'"
+                    >
+                        Bağla
+                    </button>
+
+                </div>
+
+            {% else %}
+
+                <h2>Müəllifi silmək istəyirsən?</h2>
+
+                <p>
+                    <strong>{{ muellif.ad_soyad }}</strong>
+                    müəllifini silmək istədiyinə əminsən?
+                </p>
+
+                <div class="modal-actions">
+
+                    <form method="POST"
+                          action="{% url 'muellif_sil' muellif.muellif_id %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn pri delete-btn">
+                            Bəli, sil
+                        </button>
+                    </form>
+
+                    <button
+                        type="button"
+                        class="btn ghost cancel-btn"
+                        onclick="document.getElementById('delete-{{ muellif.muellif_id }}').style.display='none'"
+                    >
+                        Ləğv et
+                    </button>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</main>
+
+</body>
+</html>

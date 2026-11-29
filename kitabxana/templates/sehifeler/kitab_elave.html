@@ -1,0 +1,29 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kitab əlavə et</title>
+</head>
+
+<body>
+
+    <h1>Yeni kitab əlavə et</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Yadda saxla
+        </button>
+    </form>
+
+    <a href="/">Ana səhifəyə qayıt</a>
+
+</body>
+
+</html>

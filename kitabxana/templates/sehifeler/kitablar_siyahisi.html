@@ -1,0 +1,341 @@
+
+{% extends 'sehifeler/base.html' %}
+{% load static %}
+
+{% block title %}Kitablar siyahısı | Nook Libraries{% endblock %}
+
+{% block extra_css %}
+<style>
+    .filters {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr auto;
+        gap: 12px;
+        margin: 22px 0;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+        padding: 11px 13px;
+        border: 1px solid #dce3d9;
+        border-radius: 8px;
+        background: white;
+        color: #263b2e;
+        outline: none;
+    }
+
+    .search-btn {
+        padding: 10px 20px !important;
+        cursor: pointer;
+    }
+
+    .stat {
+        font-weight: 600;
+        color: #315b43;
+        white-space: nowrap;
+    }
+
+    .actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        white-space: nowrap;
+    }
+
+    .edit-btn {
+        background: #121b73 !important;
+        color: white !important;
+    }
+
+    .delete-btn {
+        background: #9b3038 !important;
+        color: white !important;
+    }
+
+    .modal-bg {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(35, 25, 29, 0.55);
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .modal-box {
+        width: 90%;
+        max-width: 450px;
+        padding: 28px;
+        background: #f8f1f0;
+        border: 1px solid #e2d2d0;
+        border-radius: 14px;
+    }
+
+    .modal-box h2 {
+        color: #71363d;
+        margin-bottom: 15px;
+    }
+
+    .modal-box p {
+        color: #78646a;
+    }
+
+    .modal-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 18px;
+    }
+
+    .modal-actions form {
+        margin: 0;
+    }
+
+    .cancel-btn {
+        display: inline-block !important;
+        background: #eee5e1 !important;
+        color: #71363d !important;
+        border: 1px solid #d8c5c0 !important;
+        padding: 9px 16px !important;
+        cursor: pointer;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 950px;
+    }
+
+    @media (max-width: 850px) {
+        .filters {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .filters {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<main class="ct" id="main">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="
+                background: #e1f3e5;
+                color: #216b38;
+                padding: 14px 20px;
+                border-radius: 10px;
+                margin-bottom: 20px;
+                border: 1px solid #b8dfc1;
+            ">
+                ✓ {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card">
+
+        <a href="{% url 'dashboard' %}" class="btn ghost">
+            ← Admin panelinə qayıt
+        </a>
+
+        <h1>Kitablar siyahısı</h1>
+
+        <p>Kitabların baxış, favorit və oxu siyahısı statistikası</p>
+
+        <!-- AXTARIŞ VƏ FİLTRLƏR -->
+        <form method="GET" class="filters">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Kitab və ya müəllif axtar..."
+                value="{{ axtaris }}"
+            >
+
+            <select name="janr">
+                <option value="">Bütün janrlar</option>
+
+                {% for janr in janrlar %}
+                    <option
+                        value="{{ janr.janr_id }}"
+                        {% if secili_janr == janr.janr_id|stringformat:"s" %}selected{% endif %}
+                    >
+                        {{ janr.janr_adi }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="muellif">
+                <option value="">Bütün müəlliflər</option>
+
+                {% for muellif in muellifler %}
+                    <option
+                        value="{{ muellif.muellif_id }}"
+                        {% if secili_muellif == muellif.muellif_id|stringformat:"s" %}selected{% endif %}
+                    >
+                        {{ muellif.ad_soyad }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="siralama">
+                <option value="ad" {% if secili_siralama == "ad" or not secili_siralama %}selected{% endif %}>
+                    Ada görə
+                </option>
+
+                <option value="favori" {% if secili_siralama == "favori" %}selected{% endif %}>
+                    Ən çox favorit
+                </option>
+
+                <option value="oxu" {% if secili_siralama == "oxu" %}selected{% endif %}>
+                    Ən çox oxu siyahısı
+                </option>
+
+                <option value="baxis" {% if secili_siralama == "baxis" %}selected{% endif %}>
+                    Ən çox baxış
+                </option>
+            </select>
+
+            <button type="submit" class="btn pri search-btn">
+                Axtar
+            </button>
+
+        </form>
+
+        <!-- KİTABLAR CƏDVƏLİ -->
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Kitabın adı</th>
+                        <th>Müəllif</th>
+                        <th>Janr</th>
+                        <th>Favoritlər</th>
+                        <th>Oxu siyahısı</th>
+                        <th>Baxışlar</th>
+                        <th>Əməliyyatlar</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for kitab in kitablar %}
+                    <tr>
+
+                        <td>{{ kitab.kitab_id }}</td>
+
+                        <td>{{ kitab.kitab_adi }}</td>
+
+                        <td>{{ kitab.muellif.ad_soyad }}</td>
+
+                        <td>{{ kitab.janr.janr_adi }}</td>
+
+                        <td>
+                            <span class="stat">♥ {{ kitab.favori_sayi }}</span>
+                        </td>
+
+                        <td>
+                            <span class="stat">▣ {{ kitab.oxu_siyahisi_sayi }}</span>
+                        </td>
+
+                        <td>
+                            <span class="stat">◉ {{ kitab.baxish_sayi }}</span>
+                        </td>
+
+                        <td>
+                            <div class="actions">
+
+                                <a
+                                    href="{% url 'kitab_redakte' kitab.kitab_id %}"
+                                    class="btn pri edit-btn"
+                                >
+                                    Redaktə et
+                                </a>
+
+                                <button
+                                    type="button"
+                                    class="btn pri delete-btn"
+                                    onclick="document.getElementById('delete-{{ kitab.kitab_id }}').style.display='flex'"
+                                >
+                                    Sil
+                                </button>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8">
+                            Axtarışa uyğun kitab tapılmadı.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- SİLMƏ TƏSDİQ PƏNCƏRƏLƏRİ -->
+    {% for kitab in kitablar %}
+
+    <div class="modal-bg" id="delete-{{ kitab.kitab_id }}">
+
+        <div class="modal-box">
+
+            <h2>Kitabı silmək istəyirsən?</h2>
+
+            <p>
+                <strong>{{ kitab.kitab_adi }}</strong>
+                kitabını silmək istədiyinə əminsən?
+            </p>
+
+            <div class="modal-actions">
+
+                <form method="POST"
+                      action="{% url 'kitab_sil' kitab.kitab_id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn pri delete-btn">
+                        Bəli, sil
+                    </button>
+
+                </form>
+
+                <button
+                    type="button"
+                    class="btn ghost cancel-btn"
+                    onclick="document.getElementById('delete-{{ kitab.kitab_id }}').style.display='none'"
+                >
+                    Ləğv et
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</main>
+
+{% endblock %}

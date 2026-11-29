@@ -1,0 +1,289 @@
+
+{% extends 'sehifeler/base.html' %}
+{% load static %}
+
+{% block title %}Nook Libraries{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        min-height: 570px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 70px 9%;
+        gap: 50px;
+    }
+
+    .hero-content {
+        max-width: 600px;
+    }
+
+    .hero-content h1 {
+        font-size: 52px;
+        line-height: 1.2;
+        color: #315c3d;
+        margin-bottom: 22px;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #716b64;
+        margin-bottom: 32px;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        background: #477b55;
+        color: white;
+        text-decoration: none;
+        padding: 15px 27px;
+        border-radius: 9px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .hero-btn:hover {
+        background: #356442;
+        transform: translateY(-3px);
+    }
+
+    .hero-visual {
+        width: 390px;
+        height: 340px;
+        background: #e3e9dc;
+        border-radius: 45% 55% 60% 40%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .book-icon {
+        font-size: 125px;
+    }
+
+    @media (max-width: 850px) {
+        .hero {
+            flex-direction: column;
+            text-align: center;
+            padding: 55px 6%;
+        }
+
+        .hero-content h1 {
+            font-size: 38px;
+        }
+
+        .hero-visual {
+            width: 280px;
+            height: 250px;
+        }
+    }
+
+    /* POPULYAR KİTABLAR */
+
+    .popular-books {
+        padding: 65px 9%;
+        background: #fffdf9;
+    }
+
+    .section-heading {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+        color: #315c3d;
+        margin-bottom: 10px;
+    }
+
+    .section-heading p {
+        color: #81796f;
+        font-size: 16px;
+    }
+
+    .books-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 190px));
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .book-card {
+        background: #f7f2eb;
+        padding: 18px;
+        border-radius: 12px;
+        text-align: center;
+        transition: 0.25s;
+        text-decoration: none;
+        display: block;
+        color: inherit;
+    }
+
+    .book-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .book-cover {
+        height: 230px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #e9e3d9;
+    }
+
+    .book-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .book-cover span {
+        font-size: 65px;
+    }
+
+    .book-card h3 {
+        font-size: 17px;
+        color: #315c3d;
+        margin-bottom: 8px;
+    }
+
+    .book-card p {
+        font-size: 14px;
+        color: #81796f;
+    }
+
+    @media (max-width: 900px) {
+        .books-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 500px) {
+        .books-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* KİTAB STATİSTİKASI */
+
+    .book-stats {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 14px;
+        font-size: 13px;
+        color: #81796f;
+    }
+
+    .book-stats span {
+        white-space: nowrap;
+    }
+
+
+    .book-rating {
+        color: #5b5b5b;
+        font-size: 11px;
+        font-weight: 600;
+        margin-top: 10px;
+        margin-bottom: 5px;
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Hər kitab yeni bir dünyadır</h1>
+
+        <p>
+            Nook Libraries ilə sevdiyin kitabları kəşf et,
+            yeni biliklər qazan və öz oxu dünyanı yarat.
+            Səni maraqlı kitablarla dolu bir dünya gözləyir.
+        </p>
+
+        <a href="#kitablar" class="hero-btn">
+            Kitabları kəşf et
+        </a>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="book-icon">📚</div>
+    </div>
+
+</section>
+
+
+<!-- POPULYAR KİTABLAR -->
+
+<section class="popular-books" id="kitablar">
+
+    <div class="section-heading">
+        <h2>Populyar kitablar</h2>
+        <p>Oxucular üçün seçilmiş kitablar</p>
+    </div>
+
+    <div class="books-grid">
+
+        {% for kitab in kitablar %}
+
+            <a href="{% url 'kitab_detallari' kitab.kitab_id %}"
+               class="book-card">
+
+                <div class="book-cover">
+
+                    {% if kitab.uz_qabi %}
+                        <img src="{% get_media_prefix %}{{ kitab.uz_qabi }}"
+                        alt="{{ kitab.kitab_adi }}">
+                    {% else %}
+                        <span>📖</span>
+                    {% endif %}
+
+                </div>
+
+                <h3>{{ kitab.kitab_adi }}</h3>
+
+<p>{{ kitab.muellif }}</p>
+
+
+
+<div class="book-stats">
+    <span>★ {{ kitab.favori_sayi }} favorit</span>
+    <span>👁 {{ kitab.baxis_sayi }} baxış</span>
+
+</div>
+
+<div class="book-rating">
+    {% if kitab.orta_qiymet %}
+        ⭐ {{ kitab.orta_qiymet|floatformat:1 }}/5
+    {% else %}
+        ⭐ Hələ qiymətləndirilməyib
+    {% endif %}
+</div>
+            </a>
+
+        {% empty %}
+
+            <p>Hələlik kitab əlavə edilməyib.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

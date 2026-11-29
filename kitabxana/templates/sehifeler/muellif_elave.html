@@ -1,0 +1,41 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Müəllif əlavə et</title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+
+<body>
+
+    <main class="form-page">
+        <div class="form-card">
+
+            <h1>Yeni müəllif əlavə et</h1>
+            <p>Müəllif haqqında məlumatları daxil edin.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">
+                    Yadda saxla
+                </button>
+            </form>
+
+            <a href="/">Ana səhifəyə qayıt</a>
+
+        </div>
+    </main>
+
+</body>
+
+</html>

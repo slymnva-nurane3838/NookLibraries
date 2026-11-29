@@ -1,0 +1,228 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kitabı redaktə et | Nook Libraries</title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #eee8e7;
+            color: #343039;
+            font-family: Arial, sans-serif;
+        }
+
+        .edit-page {
+            max-width: 850px;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 45px 20px;
+            box-sizing: border-box;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(155, 48, 56, 0.13),
+                    transparent 38%
+                ),
+                #eee8e7;
+        }
+
+        .edit-header {
+            margin-bottom: 25px;
+        }
+
+        .edit-header h1 {
+            color: #432d32;
+            margin-top: 25px;
+            font-size: 30px;
+        }
+
+        .edit-header p {
+            color: #827477;
+        }
+
+        .edit-card {
+            background: #fffdfc;
+            border: 1px solid #e5d8d6;
+            border-radius: 16px;
+            padding: 30px;
+
+            box-shadow:
+                0 10px 35px
+                rgba(75, 35, 38, 0.08);
+        }
+
+        .edit-card h2 {
+            color: #572f36;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .edit-card form p {
+            margin-bottom: 20px;
+        }
+
+        .edit-card label {
+            display: block;
+            font-weight: 600;
+            color: #514044;
+            margin-bottom: 8px;
+        }
+
+        .edit-card input:not([type="file"]),
+        .edit-card select,
+        .edit-card textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dfd2d1;
+            border-radius: 9px;
+            background: #faf7f6;
+            color: #393137;
+            font: inherit;
+            box-sizing: border-box;
+            transition: 0.2s;
+        }
+
+        .edit-card input:focus,
+        .edit-card select:focus,
+        .edit-card textarea:focus {
+            outline: none;
+            border-color: #9b3038;
+            box-shadow:
+                0 0 0 3px
+                rgba(155, 48, 56, 0.10);
+        }
+
+        .edit-card input[type="file"] {
+            color: #65575a;
+            max-width: 100%;
+        }
+
+        .edit-card textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .edit-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .edit-actions .btn.pri {
+            background: #9b3038;
+            color: #ffffff;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .edit-actions .btn.pri:hover {
+            background: #79232b;
+        }
+
+        .edit-actions .btn.ghost {
+            background: #f3e9e8;
+            color: #71363d;
+            border: 1px solid #e5d2d1;
+            border-radius: 9px;
+            padding: 12px 20px;
+            text-decoration: none;
+        }
+
+        .edit-actions .btn.ghost:hover {
+            background: #eadbda;
+        }
+
+        .edit-header .btn.ghost {
+            color: #71363d;
+        }
+
+        @media (max-width: 600px) {
+            .edit-page {
+                padding: 25px 14px;
+            }
+
+            .edit-card {
+                padding: 20px;
+            }
+
+            .edit-header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="edit-page">
+
+        <div class="edit-header">
+
+            <a
+                href="{% url 'kitab_detallari' kitab.kitab_id %}"
+                class="btn ghost"
+            >
+                ← Geri qayıt
+            </a>
+
+            <h1>Kitabı redaktə et</h1>
+
+            <p>
+                Kitab haqqında məlumatları buradan yeniləyə bilərsən.
+            </p>
+
+        </div>
+
+        <div class="edit-card">
+
+            <h2>{{ kitab.kitab_adi }}</h2>
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="edit-actions">
+
+                    <button
+                        type="submit"
+                        class="btn pri"
+                    >
+                        Dəyişiklikləri yadda saxla
+                    </button>
+
+                    <a
+                        href="{% url 'kitab_detallari' kitab.kitab_id %}"
+                        class="btn ghost"
+                    >
+                        Ləğv et
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

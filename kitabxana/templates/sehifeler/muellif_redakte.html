@@ -1,0 +1,115 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Müəllifi redaktə et | Nook Libraries</title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+<style>
+    body {
+        background: #eee8e7 !important;
+    }
+
+    .edit-card {
+        width: 90% !important;
+        max-width: 850px !important;
+        margin: 60px auto !important;
+        padding: 35px !important;
+        background: #f8f1f0 !important;
+        color: #49343a !important;
+        border: 1px solid #e2d2d0;
+        border-radius: 16px;
+    }
+
+    .edit-card h1 {
+        color: #71363d;
+    }
+
+    .edit-card p {
+        color: #78646a;
+    }
+
+    .edit-card input,
+    .edit-card textarea,
+    .edit-card select {
+        width: 100%;
+        padding: 11px;
+        margin-top: 7px;
+        margin-bottom: 18px;
+        border: 1px solid #d8c5c0;
+        border-radius: 8px;
+        background: #fffafa;
+        color: #49343a;
+    }
+
+    .edit-card label {
+        color: #71363d;
+        font-weight: 600;
+    }
+
+    .edit-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .edit-actions .btn.pri {
+        background: #71363d !important;
+        color: white !important;
+        border-color: #71363d !important;
+    }
+
+    .edit-actions .btn.ghost {
+        background: #eee5e1 !important;
+        color: #71363d !important;
+        border: 1px solid #d8c5c0 !important;
+    }
+</style>
+</head>
+
+<body>
+
+    <main class="ct" id="main">
+
+        <div class="edit-card">
+
+            <a href="{% url 'muellifler' %}" class="btn ghost">
+                ← Müəlliflərə qayıt
+            </a>
+
+            <h1>Müəllifi redaktə et</h1>
+
+            <p>{{ muellif.ad_soyad }}</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="edit-actions">
+
+                    <button type="submit" class="btn pri">
+                        Dəyişiklikləri yadda saxla
+                    </button>
+
+                    <a href="{% url 'muellifler' %}" class="btn ghost">
+                        Ləğv et
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

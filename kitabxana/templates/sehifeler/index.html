@@ -1,0 +1,445 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nook Libraries | Admin Dashboard</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#92400b">
+
+    <link rel="icon" type="image/jpeg" href="{% static 'images/nook.jpg' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Lato:wght@400;500;600;700&family=Courier+Prime:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+
+<body data-app="stacks" data-theme="light">
+
+<div class="app">
+
+    <!-- SOL MENYU -->
+    <aside class="sb" aria-label="Main navigation">
+
+        <a class="brand" href="{% url 'dashboard' %}">
+            <img src="{% static 'images/nook.jpg' %}" alt="Nook Libraries" class="brand-logo">
+            <span>
+                Nook Libraries
+                <small>Library Dashboard</small>
+            </span>
+        </a>
+
+        <nav class="nav">
+
+            <div class="lbl">Main</div>
+
+            <a href="{% url 'dashboard' %}" aria-current="page">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M3 11l9-8 9 8"/>
+                    <path d="M5 10v10h14V10"/>
+                </svg>
+                <span>Overview</span>
+            </a>
+
+            <a href="{% url 'ana_sehife' %}">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4z"/>
+                    <path d="M20 4h-6a3 3 0 00-3 3"/>
+                    <path d="M20 4v14h-7"/>
+                </svg>
+                <span>Saytın ana səhifəsi</span>
+            </a>
+
+            <div class="lbl">Məlumat əlavə et</div>
+
+            <a href="#" id="kitabModalAc">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                <span>Kitab əlavə et</span>
+            </a>
+
+            <a href="#" id="muellifModalAc">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21c0-4 3-7 8-7s8 3 8 7"/>
+                </svg>
+                <span>Müəllif əlavə et</span>
+            </a>
+
+            <a href="#" id="janrModalAc">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 4h16v16H4z"/>
+                    <path d="M8 9h8M8 13h8M8 17h5"/>
+                </svg>
+                <span>Janr əlavə et</span>
+            </a>
+
+            <div class="lbl">Tools</div>
+
+            <a href="{% url 'kitablar_siyahisi' %}">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+                    <path d="M4 4.5v17M8 6h8M8 10h8"/>
+                </svg>
+                <span>Kitablar siyahısı</span>
+            </a>
+
+            <a href="{% url 'muellifler' %}">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="9" cy="8" r="3.5"/>
+                    <path d="M2 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/>
+                </svg>
+                <span>Müəlliflər siyahısı</span>
+            </a>
+
+            <a href="{% url 'janrlar' %}">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 5h16M4 12h16M4 19h16"/>
+                </svg>
+                <span>Janrlar siyahısı</span>
+            </a>
+
+            <a href="{% url 'istifadeciler' %}">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="9" cy="8" r="3.5"/>
+                    <circle cx="17" cy="9" r="2.5"/>
+                    <path d="M2 20c.5-3.5 3-5.5 7-5.5s6.5 2 7 5.5"/>
+                    <path d="M16 15c3 0 5 1.5 6 4"/>
+                </svg>
+                <span>İstifadəçilər</span>
+            </a>
+
+            <div class="lbl">Geri dönüşlər</div>
+
+<a href="{% url 'reyler' %}">
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3z"/>
+    </svg>
+    <span>Kitab rəyləri</span>
+</a>
+
+<a href="{% url 'sayt_teklifleri' %}">
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5z"/>
+    </svg>
+    <span>Təklif və şikayətlər</span>
+</a>
+
+
+
+        </nav>
+
+        <!-- ADMIN HESABI VƏ ÇIXIŞ -->
+        <div class="foot">
+
+            <div class="admin-info">
+                <span>👤</span>
+                <span>{{ request.user.username }}</span>
+            </div>
+
+            <form method="POST" action="{% url 'cixis' %}">
+                {% csrf_token %}
+                <button type="submit" class="admin-logout">Çıxış</button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- ƏSAS HİSSƏ -->
+    <div class="main">
+
+        <header class="tb">
+
+            <button class="ib burger" data-burger aria-label="Open menu">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M3 6h18M3 12h18M3 18h18"/>
+                </svg>
+            </button>
+
+            <label class="search">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="M20 20l-4-4"/>
+                </svg>
+                <span class="sr">Search</span>
+                <input type="search" placeholder="Search catalogue, people, reports">
+            </label>
+
+            <span class="sp"></span>
+
+            <button class="ib" data-theme-toggle aria-label="Switch theme">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>
+                </svg>
+            </button>
+
+            <div class="admin-account">
+                <span class="admin-name">{{ request.user.username }}</span>
+                <span class="av">{{ request.user.username|first|upper }}</span>
+            </div>
+
+        </header>
+
+        <main class="ct" id="main">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="background:#e1f3e5;color:#216b38;padding:14px 20px;border-radius:10px;margin-bottom:20px;border:1px solid #b8dfc1;">
+                        ✓ {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="ph">
+                <div>
+                    <h1>Xoş gəldin, {{ request.user.username }}!</h1>
+                    <p>Nook Libraries idarəetmə paneli.</p>
+                </div>
+
+                <div class="row">
+                    <a class="btn pri" href="#" id="kitabModalAc2">+ Yeni kitab</a>
+                </div>
+            </div>
+
+            <!-- STATİSTİKA -->
+            <div class="g g2">
+
+                <div class="card kpi">
+                    <span class="l">📚 Kitablar</span>
+                    <span class="v">{{ kitab_sayi }}</span>
+                    <span class="d">Bazadakı ümumi kitab sayı</span>
+                </div>
+
+                <div class="card kpi">
+                    <span class="l">👥 İstifadəçilər</span>
+                    <span class="v">{{ istifadeci_sayi }}</span>
+                    <span class="d">Qeydiyyatdan keçmiş istifadəçilər</span>
+                </div>
+
+                <div class="card kpi">
+                    <span class="l">✍️ Müəlliflər</span>
+                    <span class="v">{{ muellif_sayi }}</span>
+                    <span class="d">Bazadakı ümumi müəllif sayı</span>
+                </div>
+
+                <div class="card kpi">
+                    <span class="l">📖 Janrlar</span>
+                    <span class="v">{{ janr_sayi }}</span>
+                    <span class="d">Bazadakı ümumi janr sayı</span>
+                </div>
+
+            </div>
+
+            <!-- SON ƏLAVƏ EDİLƏN KİTABLAR -->
+            <div class="card">
+                <h2>Son əlavə edilən kitablar</h2>
+
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kitabın adı</th>
+                                <th>Müəllif</th>
+                                <th>Janr</th>
+                                <th class="num">Səhifə sayı</th>
+                                <th>PDF</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for kitab in son_kitablar %}
+                                <tr>
+                                    <td>
+                                        <a href="{% url 'kitab_detallari' kitab.kitab_id %}">
+                                            {{ kitab.kitab_adi }}
+                                        </a>
+                                    </td>
+
+                                    <td>{{ kitab.muellif }}</td>
+                                    <td>{{ kitab.janr }}</td>
+                                    <td class="num">{{ kitab.sehife_sayi|default:"-" }}</td>
+<td>
+    {% if kitab.pdf_fayl %}
+        <span class="pill p-good">PDF mövcuddur</span>
+    {% else %}
+        <span class="pill p-bad">PDF yoxdur</span>
+    {% endif %}
+</td>
+
+                                </tr>
+
+                            {% empty %}
+                                <tr>
+                                    <td colspan="5">Hələ kitab əlavə edilməyib.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SON FƏALİYYƏTLƏR -->
+            <div class="card" style="margin-top:24px;">
+                <h2>Son fəaliyyətlər</h2>
+
+                <div style="display:flex;flex-direction:column;gap:0;">
+                    {% for activity in son_fealiyyetler %}
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 4px;border-bottom:1px solid var(--line,#e5e7eb);">
+
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#e5eee7;color:#245c3b;font-size:18px;">✓</span>
+                                <span style="font-weight:500;">{{ activity.fealiyyet }}</span>
+                            </div>
+
+                            <span style="color:#7b817b;font-size:13px;white-space:nowrap;">
+                                {{ activity.tarix|date:"d.m.Y H:i" }}
+                            </span>
+                        </div>
+                    {% empty %}
+                        <p style="color:#7b817b;padding:15px 4px;">
+                            Hələ heç bir fəaliyyət qeydə alınmayıb.
+                        </p>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- MÜƏLLİF ƏLAVƏ ET MODALI -->
+<div class="modal-overlay {% if modal_open == 'muellif' %}active{% endif %}" id="muellifModal">
+
+    <div class="modal-box">
+
+        <button type="button" class="modal-close" id="muellifModalBagla">×</button>
+
+        <h2>Yeni müəllif əlavə et</h2>
+        <p>Müəllif haqqında məlumatları daxil edin.</p>
+
+        <form method="POST" action="{% url 'dashboard' %}">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="muellif">
+            {{ muellif_form.as_p }}
+            <button type="submit">Yadda saxla</button>
+        </form>
+
+    </div>
+</div>
+
+<!-- JANR ƏLAVƏ ET MODALI -->
+<div class="modal-overlay {% if modal_open == 'janr' %}active{% endif %}" id="janrModal">
+
+    <div class="modal-box">
+
+        <button type="button" class="modal-close" id="janrModalBagla">×</button>
+
+        <h2>Yeni janr əlavə et</h2>
+        <p>Janr haqqında məlumatları daxil edin.</p>
+
+        <form method="POST" action="{% url 'dashboard' %}">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="janr">
+            {{ janr_form.as_p }}
+            <button type="submit">Yadda saxla</button>
+        </form>
+
+    </div>
+</div>
+
+<!-- KİTAB ƏLAVƏ ET MODALI -->
+<div class="modal-overlay {% if modal_open == 'kitab' %}active{% endif %}" id="kitabModal">
+
+    <div class="modal-box">
+
+        <button type="button" class="modal-close" id="kitabModalBagla">×</button>
+
+        <h2>Yeni kitab əlavə et</h2>
+        <p>Kitab haqqında məlumatları daxil edin.</p>
+
+        <form method="POST" enctype="multipart/form-data" action="{% url 'dashboard' %}">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="kitab">
+            {{ kitab_form.as_p }}
+            <button type="submit">Yadda saxla</button>
+        </form>
+
+    </div>
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const kitabModal = document.getElementById("kitabModal");
+    const muellifModal = document.getElementById("muellifModal");
+    const janrModal = document.getElementById("janrModal");
+
+    const kitabAc = document.getElementById("kitabModalAc");
+    const kitabAc2 = document.getElementById("kitabModalAc2");
+    const muellifAc = document.getElementById("muellifModalAc");
+    const janrAc = document.getElementById("janrModalAc");
+
+    const kitabBagla = document.getElementById("kitabModalBagla");
+    const muellifBagla = document.getElementById("muellifModalBagla");
+    const janrBagla = document.getElementById("janrModalBagla");
+
+    if (kitabAc) {
+        kitabAc.addEventListener("click", function (e) {
+            e.preventDefault();
+            kitabModal.classList.add("active");
+        });
+    }
+
+    if (kitabAc2) {
+        kitabAc2.addEventListener("click", function (e) {
+            e.preventDefault();
+            kitabModal.classList.add("active");
+        });
+    }
+
+    if (muellifAc) {
+        muellifAc.addEventListener("click", function (e) {
+            e.preventDefault();
+            muellifModal.classList.add("active");
+        });
+    }
+
+    if (janrAc) {
+        janrAc.addEventListener("click", function (e) {
+            e.preventDefault();
+            janrModal.classList.add("active");
+        });
+    }
+
+    if (kitabBagla) {
+        kitabBagla.addEventListener("click", function () {
+            kitabModal.classList.remove("active");
+        });
+    }
+
+    if (muellifBagla) {
+        muellifBagla.addEventListener("click", function () {
+            muellifModal.classList.remove("active");
+        });
+    }
+
+    if (janrBagla) {
+        janrBagla.addEventListener("click", function () {
+            janrModal.classList.remove("active");
+        });
+    }
+
+});
+</script>
+
+</body>
+</html>

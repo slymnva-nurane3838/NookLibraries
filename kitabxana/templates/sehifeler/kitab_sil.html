@@ -1,0 +1,56 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kitabı sil | Nook Libraries</title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+
+<body>
+
+    <main class="ct" id="main">
+
+        <div class="card">
+
+            <h1>Kitabı silmək istəyirsən?</h1>
+
+            <p>
+                <strong>{{ kitab.kitab_adi }}</strong>
+                kitabı silinəcək.
+            </p>
+
+            <p>Bu əməliyyatı təsdiqləyirsən?</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="btn pri"
+                    style="background:#9b3038;"
+                >
+                    Bəli, sil
+                </button>
+
+                <a
+                    href="{% url 'kitab_detallari' kitab.kitab_id %}"
+                    class="btn ghost"
+                >
+                    Xeyr, geri qayıt
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

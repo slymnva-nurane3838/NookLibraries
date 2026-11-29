@@ -1,0 +1,169 @@
+
+{% extends 'sehifeler/base.html' %}
+{% load static %}
+
+{% block title %}Oxuma siyahısı | Nook Libraries{% endblock %}
+
+{% block extra_css %}
+<style>
+    .reading-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .reading-title {
+        color: #315b3d;
+        margin-bottom: 8px;
+    }
+
+    .reading-subtitle {
+        color: #78646a;
+        margin-bottom: 28px;
+    }
+
+    .reading-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 24px;
+    }
+
+    .reading-card {
+        background: white;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .reading-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 7px 22px rgba(0,0,0,0.12);
+    }
+
+    .book-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .book-cover {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .book-info {
+        padding: 16px;
+    }
+
+    .book-info h3 {
+        color: #315b3d;
+        margin: 0 0 9px;
+        font-size: 18px;
+    }
+
+    .book-info p {
+        color: #78646a;
+        margin: 0 0 12px;
+    }
+
+    .book-stats {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        color: #78646a;
+        font-size: 13px;
+    }
+
+    .empty-message {
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        text-align: center;
+        color: #78646a;
+    }
+
+    @media(max-width: 600px) {
+        .reading-container {
+            margin: 20px auto;
+            padding: 14px;
+        }
+
+        .book-cover {
+            height: 230px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="reading-container">
+
+    <h1 class="reading-title">Oxuma siyahısı</h1>
+
+    <p class="reading-subtitle">
+        Daha sonra oxumaq üçün seçdiyin kitablar
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <div class="reading-grid">
+
+        {% for item in kitablar %}
+
+        <div class="reading-card">
+
+            <a class="book-link"
+               href="{% url 'kitab_detallari' item.kitab.kitab_id %}">
+
+                {% if item.kitab.uz_qabi %}
+                    <img class="book-cover"
+                         src="{% get_media_prefix %}{{ item.kitab.uz_qabi }}"
+                         alt="{{ item.kitab.kitab_adi }}">
+                {% else %}
+                    <img class="book-cover"
+                         src="{% static 'images/nook.jpg' %}"
+                         alt="Kitab üz qabığı">
+                {% endif %}
+
+                <div class="book-info">
+
+                    <h3>{{ item.kitab.kitab_adi }}</h3>
+
+                    <p>
+                        {{ item.kitab.muellif }}
+                    </p>
+
+                    <div class="book-stats">
+                        <span>★ {{ item.kitab.favori_sayi|default:"0" }} favorit</span>
+                        <span>👁 {{ item.kitab.baxis_sayi|default:"0" }} baxış</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-message">
+            <h3>Oxuma siyahın hələ boşdur.</h3>
+            <p>Kitablar arasından bəyəndiklərini siyahına əlavə et.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
