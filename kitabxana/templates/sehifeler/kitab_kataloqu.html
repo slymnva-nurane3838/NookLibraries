@@ -24,7 +24,7 @@
 
     .filters {
         display: grid;
-        grid-template-columns: 2fr 1fr 1fr 1.4fr auto;
+        grid-template-columns: 2fr 1.3fr 1fr 1fr 1.4fr auto;
         gap: 12px;
         margin-bottom: 30px;
     }
@@ -178,66 +178,79 @@
         Sevdiyin kitabları kəşf et və yeni dünyalara səyahət et.
     </p>
 
-    <form method="GET" class="filters">
+    
+<form method="GET" class="filters">
 
-        <input
-            type="text"
-            name="q"
-            placeholder="Kitab və ya müəllif axtar..."
-            value="{{ axtaris }}"
-        >
+    <input
+        type="text"
+        name="q"
+        placeholder="Kitab və ya müəllif axtar..."
+        value="{{ axtaris }}"
+    >
 
-        <select name="janr">
-            <option value="">Bütün janrlar</option>
+    <select name="edebiyyat_novu">
+        <option value="">Bütün ədəbiyyat növləri</option>
 
-            {% for janr in janrlar %}
-                <option
-                    value="{{ janr.janr_id }}"
-                    {% if secili_janr == janr.janr_id|stringformat:"s" %}selected{% endif %}
-                >
-                    {{ janr.janr_adi }}
-                </option>
-            {% endfor %}
-        </select>
+        {% for nov in edebiyyat_novleri %}
+            <option
+                value="{{ nov.edebiyyat_novu_id }}"
+                {% if secili_edebiyyat_novu == nov.edebiyyat_novu_id|stringformat:"s" %}selected{% endif %}
+            >
+                {{ nov.edebiyyat_novu_adi }}
+            </option>
+        {% endfor %}
+    </select>
 
-        <select name="muellif">
-            <option value="">Bütün müəlliflər</option>
+    <select name="janr">
+        <option value="">Bütün janrlar</option>
 
-            {% for muellif in muellifler %}
-                <option
-                    value="{{ muellif.muellif_id }}"
-                    {% if secili_muellif == muellif.muellif_id|stringformat:"s" %}selected{% endif %}
-                >
-                    {{ muellif.ad_soyad }}
-                </option>
-            {% endfor %}
-        </select>
+        {% for janr in janrlar %}
+            <option
+                value="{{ janr.janr_id }}"
+                {% if secili_janr == janr.janr_id|stringformat:"s" %}selected{% endif %}
+            >
+                {{ janr.janr_adi }}
+            </option>
+        {% endfor %}
+    </select>
 
-        <select name="siralama">
-    <option value="">Adına görə</option>
+    <select name="muellif">
+        <option value="">Bütün müəlliflər</option>
 
-    <option value="en_cox_baxilan"
-        {% if siralama == 'en_cox_baxilan' %}selected{% endif %}>
-        Ən çox baxılanlar
-    </option>
+        {% for muellif in muellifler %}
+            <option
+                value="{{ muellif.muellif_id }}"
+                {% if secili_muellif == muellif.muellif_id|stringformat:"s" %}selected{% endif %}
+            >
+                {{ muellif.ad_soyad }}
+            </option>
+        {% endfor %}
+    </select>
 
-    <option value="en_yuksek_qiymet"
-        {% if siralama == 'en_yuksek_qiymet' %}selected{% endif %}>
-        Ən yüksək qiymətləndirilənlər
-    </option>
+    <select name="siralama">
+        <option value="">Adına görə</option>
 
-    <option value="en_yeni"
-        {% if siralama == 'en_yeni' %}selected{% endif %}>
-        Ən yeni əlavə olunanlar
-    </option>
-</select>
+        <option value="en_cox_baxilan"
+            {% if siralama == 'en_cox_baxilan' %}selected{% endif %}>
+            Ən çox baxılanlar
+        </option>
 
+        <option value="en_yuksek_qiymet"
+            {% if siralama == 'en_yuksek_qiymet' %}selected{% endif %}>
+            Ən yüksək qiymətləndirilənlər
+        </option>
 
-        <button type="submit" class="search-btn">
-            Axtar
-        </button>
+        <option value="en_yeni"
+            {% if siralama == 'en_yeni' %}selected{% endif %}>
+            Ən yeni əlavə olunanlar
+        </option>
+    </select>
 
-    </form>
+    <button type="submit" class="search-btn">
+        Axtar
+    </button>
+
+</form>
 
     <div class="book-grid">
 
@@ -303,7 +316,7 @@
     <div class="pagination">
 
         {% if sehife.has_previous %}
-            <a href="?sehife={{ sehife.previous_page_number }}&q={{ axtaris|urlencode }}&janr={{ secili_janr }}&muellif={{ secili_muellif }}  &siralama={{ siralama }}">
+            <a href="?sehife={{ sehife.previous_page_number }}&q={{ axtaris|urlencode }}&janr={{ secili_janr }}&muellif={{ secili_muellif }}  &siralama={{ siralama }}&edebiyyat_novu={{ secili_edebiyyat_novu }}">
                 « Əvvəlki
             </a>
         {% endif %}
@@ -313,7 +326,7 @@
             {% if sehife.number == nomre %}
                 <span class="current-page">{{ nomre }}</span>
             {% else %}
-                <a href="?sehife={{ nomre }}&q={{ axtaris|urlencode }}&janr={{ secili_janr }}&muellif={{ secili_muellif }}  &siralama={{ siralama }}">
+                <a href="?sehife={{ nomre }}&q={{ axtaris|urlencode }}&janr={{ secili_janr }}&muellif={{ secili_muellif }}  &siralama={{ siralama }}&edebiyyat_novu={{ secili_edebiyyat_novu }}">
                     {{ nomre }}
                 </a>
             {% endif %}
@@ -321,7 +334,7 @@
         {% endfor %}
 
         {% if sehife.has_next %}
-            <a href="?sehife={{ sehife.next_page_number }}&q={{ axtaris|urlencode }}&janr={{ secili_janr }}&muellif={{ secili_muellif }}   &siralama={{ siralama }}">
+            <a href="?sehife={{ sehife.next_page_number }}&q={{ axtaris|urlencode }}&janr={{ secili_janr }}&muellif={{ secili_muellif }}   &siralama={{ siralama }}&edebiyyat_novu={{ secili_edebiyyat_novu }}">
                 Növbəti »
             </a>
         {% endif %}

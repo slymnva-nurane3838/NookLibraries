@@ -13,6 +13,7 @@ urlpatterns = [
     path('', views.ana_sehife, name='ana_sehife'),
 
     path('', include('kitabxana.sehife_urls')),
+    path('kitab/<int:kitab_id>/pdf-sil/', views.kitab_pdf_sil,name='kitab_pdf_sil'),
     path('reyler/', views.reyler_sehifesi, name='reyler'),
     path('sayt-teklifleri/', views.sayt_teklifleri_sehifesi, name='sayt_teklifleri'),
     path('admin-rey-sil/<int:rey_id>/', views.admin_rey_sil, name='admin_rey_sil'),

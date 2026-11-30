@@ -23,6 +23,7 @@ from .models import (
     Istifadeciler,
     Muellifler,
     Janrlar,
+    EdebiyyatNovleri,
     Favoriler,
     Reyler,
     KitabTeklifleri,
@@ -151,23 +152,18 @@ def oxuduqlarimdan_cixar(request, kitab_id):
 
     return redirect('kitab_detallari', kitab_id=kitab_id)
 
+
+
 def kitab_redakte(request, kitab_id):
     kitab = get_object_or_404(Kitablar, kitab_id=kitab_id)
 
     if request.method == 'POST':
-        form = KitabForm(
-            request.POST,
-            request.FILES,
-            instance=kitab
-        )
+        form = KitabForm(request.POST, request.FILES, instance=kitab)
 
         if form.is_valid():
             form.save()
-
-            return redirect(
-                'kitab_detallari',
-                kitab_id=kitab_id
-            )
+            messages.success(request, 'Dəyişikliklər uğurla yadda saxlanıldı!')
+            return redirect('kitab_redakte', kitab_id=kitab_id)
 
     else:
         form = KitabForm(instance=kitab)
@@ -175,8 +171,30 @@ def kitab_redakte(request, kitab_id):
     return render(
         request,
         'sehifeler/kitab_redakte.html',
-        {'form': form, 'kitab': kitab}
+        {
+            'form': form,
+            'kitab': kitab
+        }
     )
+
+
+@login_required
+@require_POST
+def kitab_pdf_sil(request, kitab_id):
+    kitab = get_object_or_404(Kitablar, kitab_id=kitab_id)
+
+    if kitab.pdf_fayl:
+        fayl_yolu = kitab.pdf_fayl
+
+        if default_storage.exists(fayl_yolu):
+            default_storage.delete(fayl_yolu)
+
+        kitab.pdf_fayl = ''
+        kitab.save()
+
+        messages.success(request, 'PDF faylı uğurla silindi.')
+
+    return redirect('kitab_redakte', kitab_id=kitab_id)
 
 
 @user_passes_test(lambda u: u.is_staff)
@@ -221,7 +239,7 @@ def kitablar_siyahisi(request):
             distinct=True
         ),
         oxu_siyahisi_sayi=Count(
-            'oxusiyahisi',
+            'django_oxu_siyahisi',
             distinct=True
         ),
         baxish_sayi=Count(
@@ -275,19 +293,26 @@ def kitablar_siyahisi(request):
         }
     )
 
+
 def kitab_kataloqu(request):
     siralama = request.GET.get('siralama', '')
-    siralama = request.GET.get('siralama', '')
+    edebiyyat_novu_id = request.GET.get('edebiyyat_novu', '')
 
     kitablar = Kitablar.objects.annotate(
-       favori_sayi=Count('djangofavoriler', distinct=True),
-       baxis_sayi=Count('kitab_baxislar', distinct=True),
-       orta_qiymet=Avg('oxunmus_kitablar__qiymet')
+        favori_sayi=Count('djangofavoriler', distinct=True),
+        baxis_sayi=Count('kitab_baxislar', distinct=True),
+        orta_qiymet=Avg('oxunmus_kitablar__qiymet')
     )
 
     axtaris = request.GET.get('q', '')
     janr_id = request.GET.get('janr', '')
     muellif_id = request.GET.get('muellif', '')
+
+    # Ədəbiyyat növünə görə filtr
+    if edebiyyat_novu_id:
+        kitablar = kitablar.filter(
+            edebiyyat_novu_id=edebiyyat_novu_id
+        )
 
     if axtaris:
         kitablar = kitablar.filter(
@@ -305,15 +330,14 @@ def kitab_kataloqu(request):
         kitablar = kitablar.order_by('-baxis_sayi', 'kitab_adi')
 
     elif siralama == 'en_yuksek_qiymet':
-         kitablar = kitablar.order_by('-orta_qiymet', 'kitab_adi')
+        kitablar = kitablar.order_by('-orta_qiymet', 'kitab_adi')
 
     elif siralama == 'en_yeni':
         kitablar = kitablar.order_by('-elave_tarixi')
-  
+
     else:
         kitablar = kitablar.order_by('kitab_adi')
 
-    # Səhifələmə: hər səhifədə 8 kitab
     paginator = Paginator(kitablar, 8)
     sehife = paginator.get_page(request.GET.get('sehife'))
 
@@ -329,9 +353,10 @@ def kitab_kataloqu(request):
             'secili_janr': janr_id,
             'secili_muellif': muellif_id,
             'siralama': siralama,
+            'edebiyyat_novleri': EdebiyyatNovleri.objects.all(),
+            'secili_edebiyyat_novu': edebiyyat_novu_id,
         }
     )
-
 
 def dashboard(request):
     muellif_form = MuellifForm()
@@ -431,6 +456,7 @@ def dashboard(request):
         'muellif_sayi': Muellifler.objects.count(),
         'janr_sayi': Janrlar.objects.count(),
         'favori_sayi': Favoriler.objects.count(),
+        'oxu_siyahisi_sayi': DjangoOxuSiyahisi.objects.count(),
         'rey_sayi': Reyler.objects.count(),
         'teklif_sayi': KitabTeklifleri.objects.count(),
         'son_kitablar': Kitablar.objects.order_by('-kitab_id')[:5],
@@ -686,16 +712,28 @@ def istifadeci_sil(request, user_id):
 @user_passes_test(lambda u: u.is_staff)
 def reyler_sehifesi(request):
 
-    reyler = OxunmusKitablar.objects.select_related(
+    reyler = OxunmusKitablar.objects.filter(
+        qiymet__isnull=False
+    ).exclude(
+        qiymet=0
+    ).select_related(
         'istifadeci',
         'kitab'
-    ).all().order_by('-oxunma_tarixi')
+    ).order_by('-oxunma_tarixi')
+
+    print("REYLER SAYI:", reyler.count())
+    print("REYLER:", list(reyler.values(
+        'kitab__kitab_adi',
+        'qiymet',
+        'rey_metni'
+    )))
 
     return render(
         request,
         'sehifeler/reyler.html',
         {'reyler': reyler}
     )
+
 
 @user_passes_test(lambda u: u.is_staff)
 @require_POST
@@ -774,19 +812,18 @@ def oxu_siyahisi(request):
 def oxu_siyahisine_elave(request, kitab_id):
     kitab = get_object_or_404(Kitablar, kitab_id=kitab_id)
 
-    if OxunmusKitablar.objects.filter(
+    oxu, yaradildi = DjangoOxuSiyahisi.objects.get_or_create(
         istifadeci=request.user,
         kitab=kitab
-    ).exists():
-        messages.info(request, 'Bu kitab artıq oxunmuş kimi qeyd edilib.')
-    else:
-        DjangoOxuSiyahisi.objects.get_or_create(
-            istifadeci=request.user,
-            kitab=kitab
-        )
+    )
+
+    if yaradildi:
         messages.success(request, 'Kitab oxu siyahısına əlavə edildi.')
+    else:
+        messages.info(request, 'Bu kitab artıq oxu siyahındadır.')
 
     return redirect('kitab_detallari', kitab_id=kitab_id)
+
 
 @login_required(login_url='giris')
 @require_POST
@@ -907,11 +944,13 @@ def menim_muracietlerim(request):
     ).order_by('-tarix')
 
     reyler = OxunmusKitablar.objects.filter(
-        istifadeci=request.user
-    ).select_related('kitab').order_by('-oxunma_tarixi')
-
+        istifadeci=request.user,
+        qiymet__isnull=False
+        ).exclude(
+            qiymet=0
+        ).select_related('kitab').order_by('-oxunma_tarixi')
     return render(
-        request,
+           request,
         'sehifeler/menim_muracietlerim.html',
         {
             'teklifler': teklifler,

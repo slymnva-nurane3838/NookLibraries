@@ -351,6 +351,105 @@
                border: none;
                vertical-align: middle;
             }
+.nav-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-dropdown-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    padding: 8px 0;
+    z-index: 1000;
+}
+
+.nav-dropdown-menu a {
+    display: block;
+    padding: 11px 16px;
+    color: #315b3d;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-dropdown-menu a:hover {
+    background: #315b3d;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu {
+    display: block;
+}
+
+
+/* FOOTER */
+.site-footer {
+    background: #294c35;
+    color: #f3e9d5;
+    padding: 45px 7% 20px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.footer-column h3 {
+    color: rgb(227, 225, 150);
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+
+.footer-column p,
+.footer-column a {
+    color: #f3e9d5;
+    font-size: 14px;
+    line-height: 1.9;
+    text-decoration: none;
+}
+
+.footer-column a {
+    display: block;
+}
+
+.footer-column a:hover {
+    color: #e5c58a;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(243, 233, 213, 0.25);
+    margin-top: 30px;
+    padding-top: 18px;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+
 
     </style>
 
@@ -373,10 +472,45 @@
             Ana səhifə
         </a>
 
-        <a href="{% url 'kitab_kataloqu' %}"
-           class="{% if request.resolver_match.url_name == 'kitab_kataloqu' %}active{% endif %}">
-            Kitablar
+        
+<div class="nav-dropdown">
+
+    <a href="{% url 'kitab_kataloqu' %}"
+       class="nav-dropdown-link {% if request.resolver_match.url_name == 'kitab_kataloqu' %}active{% endif %}">
+        Kitablar
+        <span>⌄</span>
+    </a>
+
+    <div class="nav-dropdown-menu">
+
+        <a href="{% url 'kitab_kataloqu' %}?edebiyyat_novu=1">
+            Azərbaycan
         </a>
+
+        <a href="{% url 'kitab_kataloqu' %}?edebiyyat_novu=2">
+            Rus
+        </a>
+
+        <a href="{% url 'kitab_kataloqu' %}?edebiyyat_novu=3">
+            İngilis
+        </a>
+
+        <a href="{% url 'kitab_kataloqu' %}?edebiyyat_novu=4">
+            Fransız
+        </a>
+
+        <a href="{% url 'kitab_kataloqu' %}?edebiyyat_novu=5">
+            Türk
+        </a>
+
+        <a href="{% url 'kitab_kataloqu' %}?edebiyyat_novu=6">
+            Dünya
+        </a>
+
+    </div>
+
+</div>
+
 
         {% if request.user.is_authenticated %}
             <a href="{% url 'oxu_siyahisi' %}"
@@ -469,6 +603,50 @@
 <main>
     {% block content %}{% endblock %}
 </main>
+
+
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column">
+            <h3>Nook Libraries</h3>
+            <p>
+                Kitabsevərlər üçün yaradılmış onlayn kitabxana.
+                Oxu, kəşf et və paylaş!
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Keçidlər</h3>
+            <a href="{% url 'ana_sehife' %}">Ana səhifə</a>
+            <a href="{% url 'kitab_kataloqu' %}">Kitablar</a>
+            <a href="{% url 'haqqimizda' %}">Haqqımızda</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Haqqımızda</h3>
+            <p>
+                Məqsədimiz kitabları hər kəs üçün əlçatan etmək,
+                mütaliəyə marağı artırmaq və oxuculara yeni
+                əsərlər kəşf etdirməkdir.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Əlaqə</h3>
+            <p>Bizimlə əlaqə saxlamaq üçün:</p>
+            <a href="mailto:nooklibraries@gmail.com">
+                nooklibraries@gmail.com
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Nook Libraries. Bütün hüquqlar qorunur.
+    </div>
+</footer>
+
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

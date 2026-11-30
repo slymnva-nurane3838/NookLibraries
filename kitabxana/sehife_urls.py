@@ -18,6 +18,7 @@ urlpatterns = [
         views.kitab_redakte,
         name='kitab_redakte'
     ),
+
         path(
         'kitab/<int:kitab_id>/sil/',
         views.kitab_sil,

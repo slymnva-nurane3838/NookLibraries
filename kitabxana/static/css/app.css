@@ -638,3 +638,202 @@ body.dark-mode .modal-overlay {
     visibility: visible;
     transform: translateY(0);
 }
+
+
+/* =================================
+   NOOK LIBRARIES - MOBİL UYĞUNLUQ
+================================= */
+
+/* Planşet */
+@media (max-width: 860px) {
+
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .sb {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 270px;
+        max-width: 85vw;
+        height: 100dvh;
+        overflow-y: auto;
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+    }
+
+    body.nav-open .sb {
+        transform: translateX(0);
+    }
+
+    .main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .tb {
+        padding: 10px 14px;
+    }
+
+    .burger {
+        display: grid;
+        flex-shrink: 0;
+    }
+
+    .ct {
+        padding: 18px;
+    }
+
+    .g2,
+    .g3,
+    .g4,
+    .g21,
+    .g12,
+    .form {
+        grid-template-columns: 1fr;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+    }
+
+    .split .pv {
+        display: none;
+    }
+
+    .auth {
+        grid-template-columns: 1fr;
+    }
+
+    .auth .art {
+        display: none;
+    }
+
+    .tb .search {
+        display: none;
+    }
+
+    .modal-box {
+        max-width: 100%;
+    }
+
+    .tw {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Telefon */
+@media (max-width: 560px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .ct {
+        padding: 13px;
+        gap: 16px;
+    }
+
+    .tb {
+        padding: 9px 12px;
+        gap: 8px;
+    }
+
+    .ph {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ph h1 {
+        font-size: 23px;
+    }
+
+    .ph .row {
+        width: 100%;
+    }
+
+    .card {
+        padding: 15px;
+        border-radius: 9px;
+    }
+
+    .g,
+    .g2,
+    .g3,
+    .g4 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .kpi .v {
+        font-size: 24px;
+    }
+
+    .btn {
+        max-width: 100%;
+        white-space: normal;
+        justify-content: center;
+    }
+
+    .edit-actions {
+        flex-direction: column;
+    }
+
+    .edit-actions button,
+    .edit-actions a {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .form-page {
+        padding: 15px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .modal-box {
+        padding: 22px 17px;
+        max-height: 85dvh;
+    }
+
+    .admin-name {
+        display: none;
+    }
+
+    .brand-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .doc {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+}

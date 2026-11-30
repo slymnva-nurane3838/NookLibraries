@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 
 
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or 'nook-libraries-local-development-key-2026'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
@@ -85,7 +85,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'mssql',
         'NAME': 'NookLibraries',
-        'HOST': os.environ.get('DB_HOST'),
+        'HOST': r'SÜLEYMANOVA-NUR\SQLEXPRESS',
         'Trusted_Connection': 'yes',
         'OPTIONS': {
             'driver': 'ODBC Driver 18 for SQL Server',

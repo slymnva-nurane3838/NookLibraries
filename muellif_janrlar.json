@@ -1,0 +1,122 @@
+{
+  "muellifler": [
+    {
+      "ad_soyad": "Fyodor Dostoyevski",
+      "olke": "Rusiya",
+      "haqqinda": "Rus ədəbiyyatının dünyaca tanınmış nümayəndələrindən olan, saysız-hesabsız şahəsər yazarı və dünya ədəbiyyatına adını qızıl hərflərlə yazdırmışdır"
+    },
+    {
+      "ad_soyad": "Cek London",
+      "olke": "ABŞ",
+      "haqqinda": ""
+    },
+    {
+      "ad_soyad": "Anton Çexov",
+      "olke": "Rusiya",
+      "haqqinda": "Rus yazıçısı və dramaturqudur. Psixoloji hekayələri və pyesləri ilə dünya ədəbiyyatında mühüm yer tutur. “Albalı bağı”, “Vanya dayı” və “6 nömrəli palata” tanınmış əsərləridir."
+    },
+    {
+      "ad_soyad": "Ceyn Ostin",
+      "olke": "İngiltərə",
+      "haqqinda": "İngilis ədəbiyyatının məşhur qadın yazıçılarındandır. Romanlarında sevgi, ailə, evlilik və cəmiyyət münasibətlərini incə yumorla təsvir edir. “Qürur və qərəz”, “Ağıl və hiss” ən məşhur əsərləridir."
+    },
+    {
+      "ad_soyad": "Cəlil Məmmədquluzadə",
+      "olke": "Azərbaycan",
+      "haqqinda": "Azərbaycan ədəbiyyatının görkəmli yazıçısı, dramaturqu və publisistidir. Satirik əsərləri ilə cəmiyyətdəki problemləri, savadsızlığı və sosial ədalətsizliyi tənqid edib. “Ölülər” və “Danabaş kəndinin əhvalatları” tanınmış əsərləridir."
+    },
+    {
+      "ad_soyad": "Cəfər Cabbarlı",
+      "olke": "Azərbaycan",
+      "haqqinda": "Azərbaycan dramaturgiyasının və ədəbiyyatının görkəmli nümayəndəsidir. Əsərlərində azadlıq, qadın hüquqları, cəmiyyət və insan münasibətlərini əks etdirib. “Sevil”, “Almaz” və “Oqtay Eloğlu” məşhur əsərləridir."
+    },
+    {
+      "ad_soyad": "Çingiz Abdullayev",
+      "olke": "Azərbaycan",
+      "haqqinda": "Müasir Azərbaycan yazıçısı və detektiv roman ustasıdır. Əsərləri bir çox ölkədə nəşr olunub. Əsasən cinayət, siyasi intriqa, sirli hadisələr və araşdırmalar mövzularında yazır."
+    },
+    {
+      "ad_soyad": "Corc Oruell",
+      "olke": "İngiltərə",
+      "haqqinda": "İngilis yazıçısı və publisistidir. Əsərlərində totalitarizm, azadlıq, hakimiyyət və cəmiyyət problemlərini araşdırıb. “1984” və “Heyvanıstan” ən tanınmış əsərləridir."
+    },
+    {
+      "ad_soyad": "Frans Kafka",
+      "olke": "Çexiya",
+      "haqqinda": "XX əsr ədəbiyyatının mühüm nümayəndələrindən biridir. Əsərlərində insanın tənhalığını, cəmiyyət qarşısında acizliyini və mənəvi narahatlıqlarını təsvir edir. “Məhkəmə” və “Çevrilmə” tanınmış əsərləridir."
+    },
+    {
+      "ad_soyad": "Lev Tolstoy",
+      "olke": "Rusiya",
+      "haqqinda": "Dünya ədəbiyyatının ən böyük yazıçılarından biridir. Əsərlərində müharibə, ailə, sevgi, mənəviyyat və insan həyatının mənasını araşdırıb. “Hərb və sülh”, “Anna Karenina” və “Dirilmə” məşhur əsərləridir."
+    },
+    {
+      "ad_soyad": "Orxan Pamuk",
+      "olke": "Türkiyə",
+      "haqqinda": "Müasir türk ədəbiyyatının dünya şöhrətli yazıçılarındandır. Əsərlərində Şərq və Qərb mədəniyyətləri, kimlik, tarix və insan psixologiyası mövzularını araşdırır. “Mənim adım Qırmızı” və “Qar” məşhur romanlarıdır."
+    },
+    {
+      "ad_soyad": "Oskar Uayld",
+      "olke": "İrlandiya",
+      "haqqinda": "İrlandiyalı yazıçı, dramaturq və şairdir. İncə yumoru, satirik üslubu və estetik baxışları ilə tanınır. “Dorian Qreyin portreti” ən məşhur romanıdır."
+    },
+    {
+      "ad_soyad": "Paulo Koelyo",
+      "olke": "Braziliya",
+      "haqqinda": "Müasir Braziliya yazıçısıdır. Əsərlərində insanın özünü axtarışı, arzular, həyat məqsədi və mənəvi inkişaf mövzularına toxunur. “Kimyagər” onun dünyada ən çox tanınan əsəridir."
+    },
+    {
+      "ad_soyad": "Uilyam Şekspir",
+      "olke": "İngiltərə",
+      "haqqinda": "Dünya dramaturgiyasının ən böyük nümayəndələrindən, ingilis şair və dramaturqudur. Əsərlərində sevgi, qısqanclıq, hakimiyyət, xəyanət və insan xarakteri təsvir olunur. “Hamlet”, “Romeo və Cülyetta” və “Otello” məşhur əsərləridir."
+    },
+    {
+      "ad_soyad": "Viktor Hüqo",
+      "olke": "Fransa",
+      "haqqinda": "Fransız romantizminin görkəmli nümayəndəsi, yazıçı və şairdir. Əsərlərində ədalət, mərhəmət, azadlıq və sosial bərabərsizlik mövzularını işləyib. “Səfillər” və “Paris Notr-Dam kilsəsi” məşhur əsərləridir."
+    },
+    {
+      "ad_soyad": "Sabahattin Ali",
+      "olke": "Türkiyə",
+      "haqqinda": "Türk yazıçısı və şairidir. Əsərlərində sevgi, tənhalıq, sosial ədalətsizlik və insan psixologiyası mövzularını təsvir edib. “Kürk Mantolu Madonna” və “İçimizdəki Şeytan” məşhur romanlarıdır."
+    }
+  ],
+  "janrlar": [
+    {
+      "janr_adi": "Dünya Klassikləri",
+      "tesvir": "Bəşəriyyətin ortaq mədəni irsinə çevrilmiş, zaman və məkan sərhədlərini aşaraq bütün dövrlərdə aktuallığını qoruyan şah əsərlərdir."
+    },
+    {
+      "janr_adi": "mmm",
+      "tesvir": ""
+    },
+    {
+      "janr_adi": "Detektiv",
+      "tesvir": "Cinayətlərin, sirli hadisələrin və naməlum vəziyyətlərin araşdırılmasını əhatə edən ədəbi janrdır. Əsərlərdə əsas qəhrəman hadisələrin arxasındakı həqiqəti tapmağa, ipuclarını birləşdirməyə və sirrləri açmağa çalışır."
+    },
+    {
+      "janr_adi": "Dram",
+      "tesvir": "İnsanlar arasındakı ziddiyyətləri, emosional qarşıdurmaları və ictimai problemləri əks etdirir."
+    },
+    {
+      "janr_adi": "Fantastika",
+      "tesvir": "Xəyali dünyalar, qeyri-adi hadisələr və elmi fərziyyələr əsasında yazılmış əsərlər."
+    },
+    {
+      "janr_adi": "Psixologiya",
+      "tesvir": "İnsan davranışlarını, düşüncələrini və emosiyalarını araşdıran kitablar."
+    },
+    {
+      "janr_adi": "Qorxu",
+      "tesvir": "Oxucuda həyəcan və qorxu hissi yaradan sirli və gərgin əsərlər."
+    },
+    {
+      "janr_adi": "Şəxsi inkişaf",
+      "tesvir": "Özünü tanımaq, məqsəd qoymaq və bacarıqları inkişaf etdirmək haqqında kitablar."
+    },
+    {
+      "janr_adi": "Türk ədəbiyyatı",
+      "tesvir": "Türkiyə ədəbiyyatının müxtəlif dövrlərində yaradılmış roman, hekayə, şeir, dram və digər bədii əsərləri əhatə edir. Bu kateqoriyaya türk yazıçılarının sevgi, həyat, cəmiyyət, tarix, ailə və insan münasibətləri haqqında əsərləri daxildir."
+    }
+  ]
+}

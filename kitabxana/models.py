@@ -116,6 +116,25 @@ class Janrlar(models.Model):
         db_table = 'Janrlar'
 
 
+class EdebiyyatNovleri(models.Model):
+    edebiyyat_novu_id = models.AutoField(
+        db_column='EdebiyyatNovuID',
+        primary_key=True
+    )
+
+    edebiyyat_novu_adi = models.CharField(
+        db_column='EdebiyyatNovuAdi',
+        max_length=50,
+        unique=True
+    )
+
+    def __str__(self):
+        return self.edebiyyat_novu_adi
+
+    class Meta:
+        db_table = 'EdebiyyatNovleri'
+
+
 class Kitablar(models.Model):
     kitab_id = models.AutoField(db_column='KitabID', primary_key=True)
     kitab_adi = models.CharField(db_column='KitabAdı', max_length=150)
@@ -129,6 +148,26 @@ class Kitablar(models.Model):
         models.DO_NOTHING,
         db_column='JanrID'
     )
+
+    edebiyyat_novu = models.ForeignKey(
+        EdebiyyatNovleri,
+        models.DO_NOTHING,
+        db_column='EdebiyyatNovuID',
+        blank=True,
+        null=True
+    )
+    kitab_dili = models.CharField(
+    db_column='KitabDili',
+    max_length=30,
+    choices=[
+        ('Azərbaycan dili', 'Azərbaycan dili'),
+        ('Türk dili', 'Türk dili'),
+        ('İngilis dili', 'İngilis dili'),
+    ],
+    blank=True,
+    null=True
+)
+
     tesvir = models.CharField(
         db_column='Təsvir',
         max_length=1000,
