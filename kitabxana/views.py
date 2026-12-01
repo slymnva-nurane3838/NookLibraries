@@ -469,6 +469,18 @@ def dashboard(request):
         melumatlar
     )
 
+def muellifler_sehifesi(request):
+    muellifler = Muellifler.objects.annotate(
+        kitab_sayi=Count('kitablar')
+    ).order_by('ad_soyad')
+
+    return render(
+        request,
+        'sehifeler/muellifler.html',
+        {'muellifler': muellifler}
+    )
+
+
 @user_passes_test(lambda u: u.is_staff)
 def muellif_redakte(request, muellif_id):
     muellif = get_object_or_404(
@@ -633,6 +645,17 @@ def cixis(request):
         return redirect('ana_sehife')
 
     return redirect('ana_sehife')
+
+@login_required
+@user_passes_test(lambda u: u.is_superuser)
+def istifadeciler(request):
+    istifadeciler = User.objects.all().order_by('-date_joined')
+
+    return render(
+        request,
+        'sehifeler/istifadeciler.html',
+        {'istifadeciler': istifadeciler}
+    )
 
 
 @user_passes_test(lambda u: u.is_superuser)
