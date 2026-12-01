@@ -294,9 +294,11 @@ def kitablar_siyahisi(request):
     )
 
 
+
+
 def kitab_kataloqu(request):
-    siralama = request.GET.get('siralama', '')
-    edebiyyat_novu_id = request.GET.get('edebiyyat_novu', '')
+    siralama = request.GET.get('siralama', '').strip()
+    edebiyyat_novu_id = request.GET.get('edebiyyat_novu', '').strip()
 
     kitablar = Kitablar.objects.annotate(
         favori_sayi=Count('djangofavoriler', distinct=True),
@@ -304,9 +306,9 @@ def kitab_kataloqu(request):
         orta_qiymet=Avg('oxunmus_kitablar__qiymet')
     )
 
-    axtaris = request.GET.get('q', '')
-    janr_id = request.GET.get('janr', '')
-    muellif_id = request.GET.get('muellif', '')
+    axtaris = request.GET.get('q', '').strip()
+    janr_id = request.GET.get('janr', '').strip()
+    muellif_id = request.GET.get('muellif', '').strip()
 
     # Ədəbiyyat növünə görə filtr
     if edebiyyat_novu_id:
@@ -338,15 +340,11 @@ def kitab_kataloqu(request):
     else:
         kitablar = kitablar.order_by('kitab_adi')
 
-    paginator = Paginator(kitablar, 8)
-    sehife = paginator.get_page(request.GET.get('sehife'))
-
     return render(
         request,
         'sehifeler/kitab_kataloqu.html',
         {
-            'kitablar': sehife,
-            'sehife': sehife,
+            'kitablar': kitablar,
             'janrlar': Janrlar.objects.all(),
             'muellifler': Muellifler.objects.all(),
             'axtaris': axtaris,
@@ -357,6 +355,7 @@ def kitab_kataloqu(request):
             'secili_edebiyyat_novu': edebiyyat_novu_id,
         }
     )
+
 
 def dashboard(request):
     muellif_form = MuellifForm()
