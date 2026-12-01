@@ -152,7 +152,7 @@ class KitabForm(forms.ModelForm):
            'pdf_yukle',
 ]
 
-        def save(self, commit=True):
+    def save(self, commit=True):
         instance = super().save(commit=False)
 
         sekil = self.cleaned_data.get('uz_qabi_sekil')
