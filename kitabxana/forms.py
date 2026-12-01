@@ -1,6 +1,7 @@
 
 from django.core.files.storage import default_storage
 from django import forms
+from django.core.files.base import ContentFile
 
 from .models import (
     Kitablar,
@@ -151,25 +152,34 @@ class KitabForm(forms.ModelForm):
            'pdf_yukle',
 ]
 
-    def save(self, commit=True):
-
+        def save(self, commit=True):
         instance = super().save(commit=False)
 
         sekil = self.cleaned_data.get('uz_qabi_sekil')
         pdf = self.cleaned_data.get('pdf_yukle')
 
         if sekil:
+            sekil_content = ContentFile(
+                b''.join(sekil.chunks())
+            )
+
             fayl_yolu = default_storage.save(
                 f'kitab_uz_qabi/{sekil.name}',
-                sekil
+                sekil_content
             )
+
             instance.uz_qabi = fayl_yolu
 
         if pdf:
+            pdf_content = ContentFile(
+                b''.join(pdf.chunks())
+            )
+
             pdf_yolu = default_storage.save(
                 f'kitab_pdf/{pdf.name}',
-                pdf
+                pdf_content
             )
+
             instance.pdf_fayl = pdf_yolu
 
         if commit:

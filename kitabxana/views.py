@@ -419,29 +419,25 @@ def dashboard(request):
             )
 
             if kitab_form.is_valid():
-                kitab = kitab_form.save(commit=False)
+                try:
+                    kitab_form.save()
 
-                pdf = kitab_form.cleaned_data.get('pdf_yukle')
-
-                if pdf:
-                    fayl_yolu = default_storage.save(
-                        f'pdfs/{pdf.name}',
-                        pdf
+                    DashboardActivity.objects.create(
+                        fealiyyet='Yeni kitab əlavə edildi.'
                     )
-                    kitab.pdf_fayl = fayl_yolu
 
-                kitab.save()
+                    messages.success(
+                        request,
+                        'Kitab uğurla əlavə edildi.'
+                    )
 
-                DashboardActivity.objects.create(
-                    fealiyyet='Yeni kitab əlavə edildi.'
-                )
+                    return redirect('dashboard')
 
-                messages.success(
-                    request,
-                    'Kitab uğurla əlavə edildi.'
-                )
-
-                return redirect('dashboard')
+                except Exception as e:
+                    messages.error(
+                        request,
+                        f'Kitab əlavə edilərkən xəta: {e}'
+                    )
 
             else:
                 print("KİTAB FORM XƏTASI:", kitab_form.errors)
@@ -471,32 +467,6 @@ def dashboard(request):
         request,
         'sehifeler/index.html',
         melumatlar
-    )
-
-
-@user_passes_test(lambda u: u.is_superuser)
-def istifadeciler(request):
-    istifadeciler = User.objects.all().order_by('-date_joined')
-
-    return render(
-        request,
-        'sehifeler/istifadeciler.html',
-        {'istifadeciler': istifadeciler}
-    )
-
-
-def muellifler_sehifesi(request):
-    muellifler = Muellifler.objects.annotate(
-        kitab_sayi=Count('kitablar')
-    ).order_by('ad_soyad')
-
-    for muellif in muellifler:
-        muellif.kitab_var = muellif.kitab_sayi > 0
-
-    return render(
-        request,
-        'sehifeler/muellifler.html',
-        {'muellifler': muellifler}
     )
 
 @user_passes_test(lambda u: u.is_staff)
