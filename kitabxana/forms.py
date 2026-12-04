@@ -2,6 +2,8 @@
 from django.core.files.storage import default_storage
 from django import forms
 from django.core.files.base import ContentFile
+from django.contrib.auth.forms import UserCreationForm, PasswordChangeForm
+from django.contrib.auth import get_user_model
 
 from .models import (
     Kitablar,
@@ -9,6 +11,9 @@ from .models import (
     Janrlar,
     EdebiyyatNovleri,
 )
+
+
+User = get_user_model()
 
 
 class MuellifForm(forms.ModelForm):
@@ -95,7 +100,6 @@ class KitabForm(forms.ModelForm):
         empty_label='Ədəbiyyat növü seçin'
     )
 
-
     janr = forms.ModelChoiceField(
         queryset=Janrlar.objects.all(),
         label='Janr',
@@ -103,12 +107,12 @@ class KitabForm(forms.ModelForm):
     )
 
     kitab_dili = forms.ChoiceField(
-    choices=[('', 'Kitabın dilini seçin')] + list(
-        Kitablar._meta.get_field('kitab_dili').choices
-    ),
-    label='Kitabın dili',
-    required=False
-)
+        choices=[('', 'Kitabın dilini seçin')] + list(
+            Kitablar._meta.get_field('kitab_dili').choices
+        ),
+        label='Kitabın dili',
+        required=False
+    )
 
     tesvir = forms.CharField(
         label='Kitab haqqında',
@@ -141,16 +145,16 @@ class KitabForm(forms.ModelForm):
     class Meta:
         model = Kitablar
         fields = [
-           'kitab_adi',
-           'muellif',
-           'edebiyyat_novu',
-           'janr',
-           'kitab_dili',
-           'sehife_sayi',
-           'tesvir',
-           'uz_qabi_sekil',
-           'pdf_yukle',
-]
+            'kitab_adi',
+            'muellif',
+            'edebiyyat_novu',
+            'janr',
+            'kitab_dili',
+            'sehife_sayi',
+            'tesvir',
+            'uz_qabi_sekil',
+            'pdf_yukle',
+        ]
 
     def save(self, commit=True):
         instance = super().save(commit=False)
@@ -186,3 +190,99 @@ class KitabForm(forms.ModelForm):
             instance.save()
 
         return instance
+
+
+class QeydiyyatForm(UserCreationForm):
+
+    email = forms.EmailField(
+        required=True,
+        label='E-poçt ünvanı',
+        widget=forms.EmailInput(attrs={
+            'placeholder': 'E-poçt ünvanınızı daxil edin'
+        })
+    )
+
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ('username', 'email')
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email')
+
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError(
+                'Bu e-poçt ünvanı artıq istifadə olunur.'
+            )
+
+        return email
+
+
+class ProfilMelumatlariForm(forms.ModelForm):
+
+    username = forms.CharField(
+        label='İstifadəçi adı',
+        max_length=150,
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Yeni istifadəçi adınızı daxil edin'
+        })
+    )
+
+    email = forms.EmailField(
+        label='E-poçt ünvanı',
+        required=True,
+        widget=forms.EmailInput(attrs={
+            'placeholder': 'Yeni e-poçt ünvanınızı daxil edin'
+        })
+    )
+
+    class Meta:
+        model = User
+        fields = ['username', 'email']
+
+    def clean_username(self):
+        username = self.cleaned_data['username']
+
+        if User.objects.exclude(
+            pk=self.instance.pk
+        ).filter(username__iexact=username).exists():
+            raise forms.ValidationError(
+                'Bu istifadəçi adı artıq istifadə olunur.'
+            )
+
+        return username
+
+    def clean_email(self):
+        email = self.cleaned_data['email']
+
+        if User.objects.exclude(
+            pk=self.instance.pk
+        ).filter(email__iexact=email).exists():
+            raise forms.ValidationError(
+                'Bu e-poçt ünvanı artıq istifadə olunur.'
+            )
+
+        return email
+
+
+class ProfilSifreDeyisForm(PasswordChangeForm):
+
+    old_password = forms.CharField(
+        label='Hazırkı şifrə',
+        widget=forms.PasswordInput(attrs={
+            'placeholder': 'Hazırkı şifrənizi daxil edin'
+        })
+    )
+
+    new_password1 = forms.CharField(
+        label='Yeni şifrə',
+        widget=forms.PasswordInput(attrs={
+            'placeholder': 'Yeni şifrənizi daxil edin'
+        })
+    )
+
+    new_password2 = forms.CharField(
+        label='Yeni şifrənin təkrarı',
+        widget=forms.PasswordInput(attrs={
+            'placeholder': 'Yeni şifrənizi yenidən daxil edin'
+        })
+    )

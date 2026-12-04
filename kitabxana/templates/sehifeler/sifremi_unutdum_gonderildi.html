@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E-poçt göndərildi | Nook Libraries</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f4eee6;
+            font-family: Arial, sans-serif;
+            color: #292522;
+        }
+
+        .message-box {
+            width: 420px;
+            max-width: 92%;
+            padding: 40px;
+            text-align: center;
+            background-color: #fffdf9;
+            border: 1px solid #e5d8ca;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #477b55;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #8e0000;
+        }
+
+        p {
+            color: #625b55;
+            line-height: 1.7;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #356442;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="message-box">
+
+        <div class="logo">Nook Libraries</div>
+
+        <h2>E-poçtunuzu yoxlayın</h2>
+
+        <p>
+            Əgər daxil etdiyiniz e-poçt ünvanı sistemimizdə
+            qeydiyyatdan keçibsə, şifrənizi yeniləmək üçün
+            sizə link göndərilmiş olmalıdır.
+        </p>
+
+        <p>
+            E-poçt gəlməyibsə, spam qovluğunu da yoxlayın.
+        </p>
+
+        <a href="{% url 'giris' %}">Giriş səhifəsinə qayıt</a>
+
+    </div>
+
+</body>
+</html>

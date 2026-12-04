@@ -93,6 +93,16 @@
             background-color: #356442;
         }
 
+        .forgot-password {
+            text-align: right;
+            margin-top: 12px;
+        }
+
+        .forgot-password a {
+            font-size: 13px;
+            font-weight: normal;
+        }
+
         .bottom-text {
             text-align: center;
             margin-top: 23px;
@@ -134,6 +144,12 @@
                 Daxil ol
             </button>
         </form>
+
+        <div class="forgot-password">
+            <a href="{% url 'password_reset' %}">
+                Şifrəni unutdum?
+            </a>
+        </div>
 
         <div class="bottom-text">
             Hesabın yoxdur?

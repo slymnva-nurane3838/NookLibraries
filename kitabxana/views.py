@@ -2,7 +2,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.contrib import messages
-from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.views import redirect_to_login
@@ -11,6 +10,13 @@ from django.views.decorators.http import require_POST
 from django.core.files.storage import default_storage
 from django.db.models import Count, Q, F, Avg
 from django.core.paginator import Paginator
+
+from django.contrib.auth import (
+    login,
+    logout,
+    authenticate,
+    update_session_auth_hash,
+)
 
 from .models import (
     DjangoFavoriler,
@@ -32,9 +38,12 @@ from .models import (
 )
 
 from .forms import (
+    QeydiyyatForm,
     MuellifForm,
     JanrForm,
     KitabForm,
+    ProfilMelumatlariForm,
+    ProfilSifreDeyisForm,
 )
 
 
@@ -223,12 +232,25 @@ def ana_sehife(request):
         favori_sayi=Count('djangofavoriler', distinct=True),
         baxis_sayi=Count('kitab_baxislar', distinct=True),
         orta_qiymet=Avg('oxunmus_kitablar__qiymet')
-    ).order_by('-baxis_sayi', '-elave_tarixi')[:8]
+    )
+
+    populyar_kitablar = kitablar.order_by(
+        '-baxis_sayi',
+        '-elave_tarixi'
+    )[:4]
+
+    son_kitablar = kitablar.order_by(
+        '-elave_tarixi',
+        '-kitab_id'
+    )[:4]
 
     return render(
         request,
         'sehifeler/ana_sehife.html',
-        {'kitablar': kitablar}
+        {
+            'populyar_kitablar': populyar_kitablar,
+            'son_kitablar': son_kitablar,
+        }
     )
 
 @user_passes_test(lambda u: u.is_staff)
@@ -592,7 +614,7 @@ def janr_sil(request, janr_id):
 
 def qeydiyyat(request):
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = QeydiyyatForm(request.POST)
 
         if form.is_valid():
             istifadeci = form.save()
@@ -606,7 +628,7 @@ def qeydiyyat(request):
             return redirect('ana_sehife')
 
     else:
-        form = UserCreationForm()
+        form = QeydiyyatForm()
 
     return render(
         request,
@@ -985,6 +1007,7 @@ def teklif_sil(request, teklif_id):
 
 @login_required(login_url='giris')
 def profil(request):
+
     profil_melumatlari, yaradildi = IstifadeciProfili.objects.get_or_create(
         istifadeci=request.user
     )
@@ -1001,6 +1024,59 @@ def profil(request):
         istifadeci=request.user
     ).select_related('kitab')
 
+    # İstifadəçi adı və e-poçt ünvanının dəyişdirilməsi
+    if request.method == 'POST' and request.POST.get('form_type') == 'melumatlari_yenile':
+
+        melumat_form = ProfilMelumatlariForm(
+            request.POST,
+            instance=request.user
+        )
+
+        sifre_form = ProfilSifreDeyisForm(user=request.user)
+
+        if melumat_form.is_valid():
+            melumat_form.save()
+            messages.success(
+                request,
+                'Hesab məlumatlarınız uğurla yeniləndi!'
+            )
+            return redirect('profil')
+
+    else:
+        melumat_form = ProfilMelumatlariForm(
+            instance=request.user
+        )
+
+        sifre_form = ProfilSifreDeyisForm(
+            user=request.user
+        )
+
+    # Şifrənin dəyişdirilməsi
+    if request.method == 'POST' and request.POST.get('form_type') == 'sifreni_yenile':
+
+        sifre_form = ProfilSifreDeyisForm(
+            user=request.user,
+            data=request.POST
+        )
+
+        melumat_form = ProfilMelumatlariForm(
+            instance=request.user
+        )
+
+        if sifre_form.is_valid():
+            istifadeci = sifre_form.save()
+
+            update_session_auth_hash(
+                request,
+                istifadeci
+            )
+
+            messages.success(
+                request,
+                'Şifrəniz uğurla dəyişdirildi!'
+            )
+            return redirect('profil')
+
     return render(
         request,
         'sehifeler/profil.html',
@@ -1009,6 +1085,8 @@ def profil(request):
             'favoriler': favoriler,
             'oxuduqlarim': oxuduqlarim,
             'oxu_siyahisi': oxu_siyahisi,
+            'melumat_form': melumat_form,
+            'sifre_form': sifre_form,
         }
     )
 

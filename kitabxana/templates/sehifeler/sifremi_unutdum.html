@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Şifrəni unutdum | Nook Libraries</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f4eee6;
+            color: #292522;
+            font-family: Arial, sans-serif;
+        }
+
+        .reset-box {
+            width: 420px;
+            max-width: 92%;
+            padding: 38px;
+            background-color: #fffdf9;
+            border: 1px solid #e5d8ca;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 27px;
+            font-weight: bold;
+            color: #477b55;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #8e0000;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            text-align: center;
+            color: #625b55;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        form p {
+            margin-bottom: 17px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #d8cec3;
+            background-color: white;
+            color: #292522;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #477b55;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #356442;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #356442;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .errorlist {
+            color: #b83232;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="reset-box">
+
+        <div class="logo">Nook Libraries</div>
+
+        <h2>Şifrəni unutmusunuz?</h2>
+
+        <p class="description">
+            Hesabınıza bağlı e-poçt ünvanını daxil edin.
+            Şifrənizi yeniləmək üçün sizə link göndəriləcək.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button class="submit-btn" type="submit">
+                Link göndər
+            </button>
+        </form>
+
+        <a href="{% url 'giris' %}">Giriş səhifəsinə qayıt</a>
+
+    </div>
+
+</body>
+</html>

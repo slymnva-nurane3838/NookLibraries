@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yeni şifrə | Nook Libraries</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f4eee6;
+            font-family: Arial, sans-serif;
+            color: #292522;
+        }
+
+        .reset-box {
+            width: 420px;
+            max-width: 92%;
+            padding: 38px;
+            background-color: #fffdf9;
+            border: 1px solid #e5d8ca;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 27px;
+            font-weight: bold;
+            color: #477b55;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #8e0000;
+        }
+
+        p {
+            color: #625b55;
+        }
+
+        form p {
+            margin-bottom: 17px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #d8cec3;
+            background-color: white;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #477b55;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #356442;
+        }
+
+        .errorlist {
+            color: #b83232;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="reset-box">
+
+        <div class="logo">Nook Libraries</div>
+
+        <h2>Yeni şifrə təyin edin</h2>
+
+        {% if validlink %}
+
+            <p>Yeni şifrənizi iki dəfə daxil edin.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button class="submit-btn" type="submit">
+                    Şifrəni yenilə
+                </button>
+            </form>
+
+        {% else %}
+
+            <p>
+                Bu şifrə yeniləmə linki etibarsızdır və ya
+                istifadə müddəti bitib.
+            </p>
+
+            <a href="{% url 'password_reset' %}">
+                Yeni link istəyin
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

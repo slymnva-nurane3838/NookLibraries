@@ -13,6 +13,72 @@
         color: #343d34;
     }
 
+
+    /* Bildiriş mesajları */
+    .profile-notifications {
+        margin-bottom: 22px;
+        display: grid;
+        gap: 10px;
+    }
+
+    .profile-notification {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 14px 17px;
+        border-radius: 11px;
+        font-size: 14px;
+        line-height: 1.5;
+        animation: notificationAppear .25s ease;
+    }
+
+    .profile-notification.success {
+        background: #edf5eb;
+        border: 1px solid #cfe1ca;
+        color: #315b3d;
+    }
+
+    .profile-notification.error {
+        background: #fff0ee;
+        border: 1px solid #f0cfca;
+        color: #a33d35;
+    }
+
+    .profile-notification.warning {
+        background: #fff7e8;
+        border: 1px solid #efdfb8;
+        color: #87621f;
+    }
+
+    .profile-notification.info {
+        background: #edf3f8;
+        border: 1px solid #d1dfeb;
+        color: #365d7a;
+    }
+
+    .notification-close {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 21px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 2px;
+        flex-shrink: 0;
+    }
+
+    @keyframes notificationAppear {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
     /* Profil başlığı */
     .profile-header {
         position: relative;
@@ -365,6 +431,115 @@
         background: #24452e;
     }
 
+
+    /* Hesab parametrləri */
+    .account-settings {
+        margin: 30px 0 45px;
+    }
+
+    .account-settings-title {
+        color: #315b3d;
+        font-size: 22px;
+        margin: 0 0 18px;
+        font-weight: 700;
+    }
+
+    .account-settings-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .account-form-card {
+        background: #fff;
+        border: 1px solid #eee9e0;
+        border-radius: 17px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(45,55,40,.035);
+    }
+
+    .account-form-card h3 {
+        color: #315b3d;
+        font-size: 18px;
+        margin: 0 0 18px;
+    }
+
+    .account-form-field {
+        margin-bottom: 16px;
+    }
+
+    .account-form-field label {
+        display: block;
+        color: #4c554b;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .account-form-field input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 13px;
+        border: 1px solid #dddcd3;
+        border-radius: 9px;
+        background: #fffdf9;
+        color: #343d34;
+        font: inherit;
+        font-size: 14px;
+        outline: none;
+        transition: .2s;
+    }
+
+    .account-form-field input:focus {
+        border-color: #78977b;
+        box-shadow: 0 0 0 3px rgba(49,91,61,.09);
+    }
+
+    .account-form-error {
+        display: block;
+        color: #b34242;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .account-form-help {
+        display: block;
+        color: #85847c;
+        font-size: 12px;
+        line-height: 1.5;
+        margin-top: 6px;
+    }
+
+    .account-form-help ul {
+        margin: 5px 0 0;
+        padding-left: 18px;
+    }
+
+    .account-save-btn {
+        border: none;
+        border-radius: 9px;
+        padding: 12px 19px;
+        background: #315b3d;
+        color: #fff;
+        cursor: pointer;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .account-save-btn:hover {
+        background: #24452e;
+    }
+
+    @media (max-width: 700px) {
+        .account-settings-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .account-form-card {
+            padding: 20px;
+        }
+    }
+
     @media (max-width: 700px) {
         .profile-container {
             margin-top: 25px;
@@ -430,6 +605,21 @@
 {% block content %}
 <div class="profile-container">
 
+
+    {% if messages %}
+        <div class="profile-notifications" id="profileNotifications">
+            {% for message in messages %}
+                <div class="profile-notification {{ message.tags|default:'info' }}">
+                    <span>{{ message }}</span>
+                    <button type="button"
+                            class="notification-close"
+                            aria-label="Bildirişi bağla"
+                            onclick="this.parentElement.remove()">×</button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
     <!-- Profil məlumatları -->
     <div class="profile-header">
 
@@ -453,6 +643,86 @@
 
     </div>
 
+
+
+    <!-- Hesab parametrləri -->
+    <div class="account-settings">
+        <h2 class="account-settings-title">⚙️ Hesab parametrləri</h2>
+
+        <div class="account-settings-grid">
+
+            <!-- İstifadəçi adı və e-poçt -->
+            <div class="account-form-card">
+                <h3>Hesab məlumatları</h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="melumatlari_yenile">
+
+                    {% for field in melumat_form %}
+                        <div class="account-form-field">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+
+                            {% if field.errors %}
+                                {% for error in field.errors %}
+                                    <span class="account-form-error">{{ error }}</span>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    {% if melumat_form.non_field_errors %}
+                        {% for error in melumat_form.non_field_errors %}
+                            <span class="account-form-error">{{ error }}</span>
+                        {% endfor %}
+                    {% endif %}
+
+                    <button type="submit" class="account-save-btn">
+                        Məlumatları yadda saxla
+                    </button>
+                </form>
+            </div>
+
+            <!-- Şifrə dəyişdirilməsi -->
+            <div class="account-form-card">
+                <h3>Şifrəni dəyiş</h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="sifreni_yenile">
+
+                    {% for field in sifre_form %}
+                        <div class="account-form-field">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <div class="account-form-help">{{ field.help_text|safe }}</div>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                {% for error in field.errors %}
+                                    <span class="account-form-error">{{ error }}</span>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    {% if sifre_form.non_field_errors %}
+                        {% for error in sifre_form.non_field_errors %}
+                            <span class="account-form-error">{{ error }}</span>
+                        {% endfor %}
+                    {% endif %}
+
+                    <button type="submit" class="account-save-btn">
+                        Şifrəni yenilə
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
 
     <!-- Avatar seçmə popup -->
     <div class="avatar-modal" id="avatarSelection">
