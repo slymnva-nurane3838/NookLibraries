@@ -837,3 +837,900 @@ body.dark-mode .modal-overlay {
         max-width: 100%;
     }
 }
+
+
+
+/* ==============================
+   ANA SƏHİFƏ
+============================== */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px 9%;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    color: #315c3d;
+    margin-bottom: 22px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #716b64;
+    margin-bottom: 32px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #477b55;
+    color: white;
+    text-decoration: none;
+    padding: 15px 27px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.hero-btn:hover {
+    background: #356442;
+    transform: translateY(-3px);
+}
+
+.hero-visual {
+    width: 390px;
+    height: 340px;
+    background: #e3e9dc;
+    border-radius: 45% 55% 60% 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.book-icon {
+    font-size: 125px;
+}
+
+/* POPULYAR VƏ SON ƏLAVƏ EDİLƏN KİTABLAR */
+
+.popular-books {
+    padding: 65px 9%;
+    background: #fffdf9;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    color: #315c3d;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #81796f;
+    font-size: 16px;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 190px));
+    justify-content: center;
+    gap: 30px;
+}
+
+.book-card {
+    background: #f7f2eb;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.25s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+}
+
+.book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.book-cover {
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #e9e3d9;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.book-cover span {
+    font-size: 65px;
+}
+
+.book-card h3 {
+    font-size: 17px;
+    color: #315c3d;
+    margin-bottom: 8px;
+}
+
+.book-card p {
+    font-size: 14px;
+    color: #81796f;
+}
+
+/* KİTAB STATİSTİKASI */
+
+.book-stats {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #81796f;
+}
+
+.book-stats span {
+    white-space: nowrap;
+}
+
+.book-rating {
+    color: #5b5b5b;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+/* ANA SƏHİFƏ RESPONSIVE */
+
+@media (max-width: 900px) {
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 190px));
+    }
+}
+
+@media (max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-visual {
+        width: 280px;
+        height: 250px;
+    }
+}
+
+@media (max-width: 500px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ==============================
+   ÜMUMİ SƏHİFƏ
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4eee6;
+    font-family: Arial, sans-serif;
+    color: #292522;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 3%;
+    background: #294c35;
+    gap: 25px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(25, 45, 30, 0.12);
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: bold;
+    color: #f3e9d5;
+    white-space: nowrap;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 49px;
+    height: 49px;
+    object-fit: contain;
+}
+
+/* ƏSAS MENYU */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #fffdf9;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 13px 18px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.main-nav a:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.main-nav a.active {
+    background: #f3e9d5;
+    color: #294c35;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.10);
+}
+
+/* GİRİŞ VƏ QEYDİYYAT */
+
+.auth-buttons,
+.user-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.login-btn,
+.register-btn {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 9px;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.login-btn {
+    color: #f3e9d5;
+    border: 1px solid rgba(243, 233, 213, 0.55);
+}
+
+.login-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.register-btn {
+    background: #f3e9d5;
+    color: #294c35;
+}
+
+.register-btn:hover {
+    background: #e8dcc2;
+    transform: translateY(-1px);
+}
+
+/* PROFİL DÜYMƏSİ */
+
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 13px 7px 7px;
+    background: #e2dccf;
+    color: #294c35;
+    border: 1px solid #e7dfd1;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: 0.25s;
+}
+
+.profile-btn:hover {
+    background: #e8dcc2;
+}
+
+.profile-avatar-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: none;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.dropdown-arrow {
+    font-size: 17px;
+    margin-left: 2px;
+    transition: transform 0.25s;
+}
+
+.profile-dropdown.open .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* PROFİL AÇILAN MENYUSU */
+
+.profile-menu {
+    display: block;
+    position: absolute;
+    top: calc(100% + 13px);
+    right: 0;
+    width: 265px;
+    background: #fffdf9;
+    border: 1px solid #e8e0d3;
+    border-radius: 17px;
+    box-shadow: 0 14px 35px rgba(35, 55, 38, 0.16);
+    padding: 10px;
+    z-index: 2000;
+    font-family: Arial, sans-serif;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(9px);
+    transition: all 0.22s ease;
+}
+
+.profile-dropdown:hover .profile-menu,
+.profile-dropdown:focus-within .profile-menu,
+.profile-dropdown.open .profile-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+}
+
+.profile-menu-header .menu-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e9efe5;
+    color: #315b3d;
+    font-size: 21px;
+}
+
+.profile-menu-header strong {
+    display: block;
+    color: #315b3d;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.profile-menu-header small {
+    display: block;
+    color: #999185;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.profile-menu .menu-divider {
+    height: 1px;
+    background: #eee8dc;
+    margin: 7px 5px;
+}
+
+.profile-menu a,
+.profile-menu button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 12px;
+    text-align: left;
+    text-decoration: none;
+    color: #4d5149;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: 0.2s;
+}
+
+.profile-menu a:hover {
+    background: #edf2e9;
+    color: #315b3d;
+    padding-left: 16px;
+}
+
+.profile-menu .dashboard-link {
+    color: #315b3d;
+    font-weight: 600;
+}
+
+.profile-menu form {
+    margin: 3px 0 0;
+}
+
+.profile-menu .logout-btn {
+    color: #b24d48;
+}
+
+.profile-menu .logout-btn:hover {
+    background: #f9ece9;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.site-footer {
+    background: #294c35;
+    color: #f3e9d5;
+    padding: 45px 7% 20px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.footer-column h3 {
+    color: rgb(227, 225, 150);
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+
+.footer-column p,
+.footer-column a {
+    color: #f3e9d5;
+    font-size: 14px;
+    line-height: 1.9;
+    text-decoration: none;
+}
+
+.footer-column a {
+    display: block;
+}
+
+.footer-column a:hover {
+    color: #e5c58a;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(243, 233, 213, 0.25);
+    margin-top: 30px;
+    padding-top: 18px;
+    font-size: 13px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1150px) {
+    .header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .main-nav {
+        order: 3;
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo img {
+        width: 49px;
+        height: 49px;
+    }
+
+    .main-nav {
+        width: 100%;
+        gap: 5px;
+        padding: 5px 0;
+    }
+
+    .main-nav a {
+        font-size: 11px;
+        padding: 10px 11px;
+    }
+
+    .user-buttons,
+    .auth-buttons {
+        justify-content: center;
+    }
+
+    .profile-menu {
+        right: 0;
+        width: min(265px, calc(100vw - 24px));
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ==============================
+   GİRİŞ SƏHİFƏSİ
+============================== */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    background-color: #f4eee6;
+    color: #292522;
+    font-family: Arial, sans-serif;
+}
+
+.login-box {
+    width: 420px;
+    max-width: 92%;
+    padding: 38px;
+    background-color: #fffdf9;
+    border: 1px solid #e5d8ca;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.login-logo {
+    text-align: center;
+    font-size: 27px;
+    font-weight: bold;
+    color: #477b55;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #625b55;
+    margin-bottom: 30px;
+}
+
+.login-box h2 {
+    text-align: center;
+    color: #8e0000;
+    margin-bottom: 25px;
+}
+
+.login-box form p {
+    margin-bottom: 18px;
+    color: #292522;
+}
+
+.login-box form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #292522;
+}
+
+.login-box form input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #d8cec3;
+    background-color: #ffffff;
+    color: #292522;
+    outline: none;
+}
+
+.login-box form input:focus {
+    border-color: #477b55;
+}
+
+.login-submit-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #477b55;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.login-submit-btn:hover {
+    background-color: #356442;
+}
+
+.login-box .forgot-password {
+    text-align: right;
+    margin-top: 12px;
+}
+
+.login-box .forgot-password a {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.login-bottom-text {
+    text-align: center;
+    margin-top: 23px;
+    color: #625b55;
+}
+
+.login-box a {
+    color: #356442;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-box a:hover {
+    text-decoration: underline;
+}
+
+.login-box .errorlist {
+    color: #b83232;
+    font-size: 13px;
+}
+
+
+
+/* ==============================
+   HAQQIMIZDA SƏHİFƏSİ
+============================== */
+
+.about-page {
+    max-width: 1100px;
+    margin: 55px auto;
+    padding: 20px;
+    color: #294c35;
+}
+
+.about-hero {
+    background: #294c35;
+    color: #f3e9d5;
+    padding: 65px 35px;
+    border-radius: 18px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.about-hero h1 {
+    font-size: 36px;
+    margin-bottom: 18px;
+    color: #77b88e;
+}
+
+.about-hero p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.about-section {
+    background: #fffaf0;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 1px solid #e8dfcc;
+}
+
+.about-section h2 {
+    color: #294c35;
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+.about-section p {
+    line-height: 1.9;
+    color: #555;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.about-feature {
+    background: #f3e9d5;
+    padding: 20px;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+.about-feature h3 {
+    color: #294c35;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.about-slogan {
+    text-align: center;
+    color: #294c35;
+    font-size: 23px;
+    font-weight: bold;
+    padding: 25px 10px;
+}
+
+@media (max-width: 650px) {
+    .about-features {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero h1 {
+        font-size: 28px;
+    }
+}
+
+
+
+/* ==============================
+   DASHBOARD ƏLAVƏ STİLLƏRİ
+============================== */
+
+.dashboard-message {
+    background: #e1f3e5;
+    color: #216b38;
+    padding: 14px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #b8dfc1;
+}
+
+.dashboard-activity-card {
+    margin-top: 24px;
+}
+
+.dashboard-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.dashboard-activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--line, #e5e7eb);
+}
+
+.dashboard-activity-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-activity-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #e5eee7;
+    color: #245c3b;
+    font-size: 18px;
+}
+
+.dashboard-activity-text {
+    font-weight: 500;
+}
+
+.dashboard-activity-date {
+    color: #7b817b;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.dashboard-activity-empty {
+    color: #7b817b;
+    padding: 15px 4px;
+}
+
+@media (max-width: 560px) {
+    .dashboard-activity-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .dashboard-activity-date {
+        padding-left: 50px;
+    }
+}

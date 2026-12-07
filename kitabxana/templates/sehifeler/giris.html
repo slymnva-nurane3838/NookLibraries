@@ -1,137 +1,16 @@
 
-<!DOCTYPE html>
-<html lang="az">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Giriş | Nook Libraries</title>
+{% extends 'sehifeler/base.html' %}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+{% block title %}Giriş | Nook Libraries{% endblock %}
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f4eee6;
-            color: #292522;
-            font-family: Arial, sans-serif;
-        }
+{% block content %}
 
-        .login-box {
-            width: 420px;
-            max-width: 92%;
-            padding: 38px;
-            background-color: #fffdf9;
-            border: 1px solid #e5d8ca;
-            border-radius: 16px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-        }
-
-        .logo {
-            text-align: center;
-            font-size: 27px;
-            font-weight: bold;
-            color: #477b55;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #625b55;
-            margin-bottom: 30px;
-        }
-
-        h2 {
-            text-align: center;
-            color: #8e0000;
-            margin-bottom: 25px;
-        }
-
-        form p {
-            margin-bottom: 18px;
-            color: #292522;
-        }
-
-        form label {
-            display: block;
-            margin-bottom: 8px;
-            color: #292522;
-        }
-
-        form input {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #d8cec3;
-            background-color: #ffffff;
-            color: #292522;
-            outline: none;
-        }
-
-        form input:focus {
-            border-color: #477b55;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 13px;
-            margin-top: 12px;
-            border: none;
-            border-radius: 8px;
-            background-color: #477b55;
-            color: white;
-            font-size: 15px;
-            cursor: pointer;
-        }
-
-        .submit-btn:hover {
-            background-color: #356442;
-        }
-
-        .forgot-password {
-            text-align: right;
-            margin-top: 12px;
-        }
-
-        .forgot-password a {
-            font-size: 13px;
-            font-weight: normal;
-        }
-
-        .bottom-text {
-            text-align: center;
-            margin-top: 23px;
-            color: #625b55;
-        }
-
-        a {
-            color: #356442;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .errorlist {
-            color: #b83232;
-            font-size: 13px;
-        }
-    </style>
-</head>
-
-<body>
+<div class="login-page">
 
     <div class="login-box">
 
-        <div class="logo">Nook Libraries</div>
-        <div class="subtitle">Yenidən xoş gəlmisən!</div>
+        <div class="login-logo">Nook Libraries</div>
+        <div class="login-subtitle">Yenidən xoş gəlmisən!</div>
 
         <h2>Hesaba daxil ol</h2>
 
@@ -140,7 +19,7 @@
 
             {{ form.as_p }}
 
-            <button class="submit-btn" type="submit">
+            <button class="login-submit-btn" type="submit">
                 Daxil ol
             </button>
         </form>
@@ -151,12 +30,13 @@
             </a>
         </div>
 
-        <div class="bottom-text">
+        <div class="login-bottom-text">
             Hesabın yoxdur?
             <a href="{% url 'qeydiyyat' %}">Qeydiyyatdan keç</a>
         </div>
 
     </div>
 
-</body>
-</html>
+</div>
+
+{% endblock %}

@@ -5,414 +5,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>{% block title %}Nook Libraries{% endblock %}</title>
 
     <link rel="icon" type="image/jpeg" href="{% static 'images/nook.jpg' %}">
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #f4eee6;
-            font-family: Arial, sans-serif;
-            color: #292522;
-        }
-
-        /* HEADER */
-        .header {
-            width: 100%;
-            min-height: 85px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 3%;
-            background: #294c35;
-            gap: 25px;
-            flex-wrap: wrap;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 15px rgba(25, 45, 30, 0.12);
-        }
-
-        /* LOGO - ESKİ GÖRÜNÜŞ */
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 23px;
-            font-weight: bold;
-            color: #f3e9d5;
-            white-space: nowrap;
-            text-decoration: none;
-            flex-shrink: 0;
-        }
-
-        .logo img {
-            width: 49px;
-            height: 49px;
-            object-fit: contain;
-        }
-
-        /* ƏSAS MENYU */
-        .main-nav {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex: 1;
-            flex-wrap: wrap;
-        }
-
-        .main-nav a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: #fffdf9;
-            font-size: 14px;
-            font-weight: 600;
-            white-space: nowrap;
-            padding: 13px 18px;
-            border-radius: 8px;
-            transition: all 0.25s ease;
-        }
-
-        .main-nav a:hover {
-            background: rgba(255, 255, 255, 0.13);
-            color: #ffffff;
-            transform: translateY(-1px);
-        }
-
-        .main-nav a.active {
-            background: #f3e9d5;
-            color: #294c35;
-            box-shadow: 0 2px 7px rgba(0, 0, 0, 0.10);
-        }
-
-        /* GİRİŞ VƏ QEYDİYYAT */
-        .auth-buttons,
-        .user-buttons {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-
-        .login-btn,
-        .register-btn {
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 12px 16px;
-            border-radius: 9px;
-            white-space: nowrap;
-            transition: 0.2s;
-        }
-
-        .login-btn {
-            color: #f3e9d5;
-            border: 1px solid rgba(243, 233, 213, 0.55);
-        }
-
-        .login-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        .register-btn {
-            background: #f3e9d5;
-            color: #294c35;
-        }
-
-        .register-btn:hover {
-            background: #e8dcc2;
-            transform: translateY(-1px);
-        }
-
-        /* PROFİL DÜYMƏSİ */
-        .profile-dropdown {
-            position: relative;
-        }
-
-        .profile-btn {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding: 7px 13px 7px 7px;
-            background: #e2dccf;
-            color: #294c35;
-            border: 1px solid #e7dfd1;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: Arial, sans-serif;
-            transition: 0.25s;
-        }
-
-        .profile-btn:hover {
-            background: #e8dcc2;
-        }
-
-        .user-avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #274d34;
-            color: #f3e9d5;
-            font-size: 16px;
-        }
-
-        .dropdown-arrow {
-            font-size: 17px;
-            margin-left: 2px;
-            transition: transform 0.25s;
-        }
-
-        .profile-dropdown.open .dropdown-arrow {
-            transform: rotate(180deg);
-        }
-
-        /* PROFİL AÇILAN MENYUSU */
-        .profile-menu {
-            display: block;
-            position: absolute;
-            top: calc(100% + 13px);
-            right: 0;
-            width: 265px;
-            background: #fffdf9;
-            border: 1px solid #e8e0d3;
-            border-radius: 17px;
-            box-shadow: 0 14px 35px rgba(35, 55, 38, 0.16);
-            padding: 10px;
-            z-index: 2000;
-            font-family: Arial, sans-serif;
-
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(9px);
-            transition: all 0.22s ease;
-        }
-
-        .profile-dropdown:hover .profile-menu,
-        .profile-dropdown:focus-within .profile-menu,
-        .profile-dropdown.open .profile-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .profile-menu-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 10px;
-        }
-
-        .menu-avatar {
-            width: 43px;
-            height: 43px;
-            flex-shrink: 0;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #e9efe5;
-            color: #315b3d;
-            font-size: 21px;
-        }
-
-        .profile-menu-header strong {
-            display: block;
-            color: #315b3d;
-            font-size: 14px;
-            overflow-wrap: anywhere;
-        }
-
-        .profile-menu-header small {
-            display: block;
-            color: #999185;
-            font-size: 11px;
-            margin-top: 4px;
-        }
-
-        .profile-menu .menu-divider {
-            height: 1px;
-            background: #eee8dc;
-            margin: 7px 5px;
-        }
-
-        .profile-menu a,
-        .profile-menu button {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            width: 100%;
-            padding: 11px 12px;
-            text-align: left;
-            text-decoration: none;
-            color: #4d5149;
-            font-size: 13px;
-            font-weight: 500;
-            border: none;
-            border-radius: 9px;
-            background: transparent;
-            cursor: pointer;
-            font-family: Arial, sans-serif;
-            transition: 0.2s;
-        }
-
-        .profile-menu a:hover {
-            background: #edf2e9;
-            color: #315b3d;
-            padding-left: 16px;
-        }
-
-        .profile-menu .dashboard-link {
-            color: #315b3d;
-            font-weight: 600;
-        }
-
-        .profile-menu form {
-            margin: 3px 0 0;
-        }
-
-        .profile-menu .logout-btn {
-            color: #b24d48;
-        }
-
-        .profile-menu .logout-btn:hover {
-            background: #f9ece9;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 1150px) {
-            .header {
-                justify-content: center;
-                gap: 15px;
-            }
-
-            .main-nav {
-                order: 3;
-                flex-basis: 100%;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .header {
-                gap: 12px;
-                padding: 12px;
-            }
-
-            .logo {
-                font-size: 20px;
-            }
-
-            .logo img {
-                width: 49px;
-                height: 49px;
-            }
-
-            .main-nav {
-                width: 100%;
-                gap: 5px;
-                padding: 5px 0;
-            }
-
-            .main-nav a {
-                font-size: 11px;
-                padding: 10px 11px;
-            }
-
-            .user-buttons,
-            .auth-buttons {
-                justify-content: center;
-            }
-
-            .profile-menu {
-                right: 0;
-                width: min(265px, calc(100vw - 24px));
-            }
-        }
-
-            .menu-avatar {
-               width: 40px;
-               height: 40px;
-               border-radius: 50%;
-               object-fit: cover;
-               border: none;
-               vertical-align: middle;
-            }
-
-
-/* FOOTER */
-.site-footer {
-    background: #294c35;
-    color: #f3e9d5;
-    padding: 45px 7% 20px;
-    margin-top: 60px;
-}
-
-.footer-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 35px;
-    max-width: 1250px;
-    margin: auto;
-}
-
-.footer-column h3 {
-    color: rgb(227, 225, 150);
-    margin-bottom: 16px;
-    font-size: 18px;
-}
-
-.footer-column p,
-.footer-column a {
-    color: #f3e9d5;
-    font-size: 14px;
-    line-height: 1.9;
-    text-decoration: none;
-}
-
-.footer-column a {
-    display: block;
-}
-
-.footer-column a:hover {
-    color: #e5c58a;
-}
-
-.footer-bottom {
-    text-align: center;
-    border-top: 1px solid rgba(243, 233, 213, 0.25);
-    margin-top: 30px;
-    padding-top: 18px;
-    font-size: 13px;
-}
-
-@media (max-width: 768px) {
-    .footer-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    .footer-container {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-    </style>
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -433,11 +30,10 @@
             Ana səhifə
         </a>
 
-        
-<a href="{% url 'kitab_kataloqu' %}"
-   class="{% if request.resolver_match.url_name == 'kitab_kataloqu' %}active{% endif %}">
-    Kitablar
-</a>
+        <a href="{% url 'kitab_kataloqu' %}"
+           class="{% if request.resolver_match.url_name == 'kitab_kataloqu' %}active{% endif %}">
+            Kitablar
+        </a>
 
         {% if request.user.is_authenticated %}
             <a href="{% url 'oxu_siyahisi' %}"
@@ -458,19 +54,26 @@
         <div class="user-buttons">
             <div class="profile-dropdown">
 
-                <button type="button" class="profile-btn">
-    <img
-        src="{% static 'images/avatars/' %}{{ request.user.profil_melumatlari.avatar }}"
-        class="menu-avatar"
-        alt="Profil şəkli"
-    >
-    {{ request.user.username }} ▾
-</button>
+                <button
+                    type="button"
+                    class="profile-btn"
+                    id="profileToggle"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                >
+                    <img
+                        src="{% static 'images/avatars/' %}{{ request.user.profil_melumatlari.avatar }}"
+                        class="profile-avatar-image"
+                        alt="Profil şəkli"
+                    >
+                    {{ request.user.username }} ▾
+                </button>
 
                 <div class="profile-menu">
 
                     <div class="profile-menu-header">
                         <div class="menu-avatar">👤</div>
+
                         <div>
                             <strong>{{ request.user.username }}</strong>
                             <small>Şəxsi hesab</small>
@@ -492,25 +95,27 @@
                     </a>
 
                     {% if request.user.is_staff %}
+
                         <div class="menu-divider"></div>
 
                         <a href="{% url 'dashboard' %}" class="dashboard-link">
-                            <span>⚙️</span> Dashboard
+                            <span>⚙️</span> Admin panel
                         </a>
+
                     {% endif %}
 
                     <div class="menu-divider"></div>
 
-                    <form method="POST"
-      action="{% url 'cixis' %}"
-      onsubmit="return confirm('Hesabdan çıxmaq istədiyinizə əminsiniz?');">
+                    <form method="POST" action="{% url 'cixis' %}"
+                          onsubmit="return confirm('Hesabdan çıxmaq istədiyinizə əminsiniz?');">
 
-    {% csrf_token %}
+                        {% csrf_token %}
 
-    <button type="submit" class="logout-btn">
-        <span>↪</span> Çıxış
-    </button>
-</form>
+                        <button type="submit" class="logout-btn">
+                            <span>↪</span> Çıxış
+                        </button>
+
+                    </form>
 
                 </div>
             </div>
@@ -531,12 +136,13 @@
     {% block content %}{% endblock %}
 </main>
 
-
 <footer class="site-footer">
+
     <div class="footer-container">
 
         <div class="footer-column">
             <h3>Nook Libraries</h3>
+
             <p>
                 Kitabsevərlər üçün yaradılmış onlayn kitabxana.
                 Oxu, kəşf et və paylaş!
@@ -545,6 +151,7 @@
 
         <div class="footer-column">
             <h3>Keçidlər</h3>
+
             <a href="{% url 'ana_sehife' %}">Ana səhifə</a>
             <a href="{% url 'kitab_kataloqu' %}">Kitablar</a>
             <a href="{% url 'haqqimizda' %}">Haqqımızda</a>
@@ -552,6 +159,7 @@
 
         <div class="footer-column">
             <h3>Haqqımızda</h3>
+
             <p>
                 Məqsədimiz kitabları hər kəs üçün əlçatan etmək,
                 mütaliəyə marağı artırmaq və oxuculara yeni
@@ -561,7 +169,9 @@
 
         <div class="footer-column">
             <h3>Əlaqə</h3>
+
             <p>Bizimlə əlaqə saxlamaq üçün:</p>
+
             <a href="mailto:nooklibraries@gmail.com">
                 nooklibraries@gmail.com
             </a>
@@ -572,42 +182,10 @@
     <div class="footer-bottom">
         © 2026 Nook Libraries. Bütün hüquqlar qorunur.
     </div>
+
 </footer>
 
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const dropdown = document.querySelector('.profile-dropdown');
-    const toggle = document.getElementById('profileToggle');
-
-    if (!dropdown || !toggle) return;
-
-    toggle.addEventListener('click', function (event) {
-        event.stopPropagation();
-
-        dropdown.classList.toggle('open');
-
-        toggle.setAttribute(
-            'aria-expanded',
-            dropdown.classList.contains('open')
-        );
-    });
-
-    document.addEventListener('click', function (event) {
-        if (!dropdown.contains(event.target)) {
-            dropdown.classList.remove('open');
-            toggle.setAttribute('aria-expanded', 'false');
-        }
-    });
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-            dropdown.classList.remove('open');
-            toggle.setAttribute('aria-expanded', 'false');
-        }
-    });
-});
-</script>
+<script src="{% static 'js/app.js' %}" defer></script>
 
 {% block extra_js %}{% endblock %}
 

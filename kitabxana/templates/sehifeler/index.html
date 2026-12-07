@@ -117,21 +117,19 @@
 
             <div class="lbl">Geri dönüşlər</div>
 
-<a href="{% url 'reyler' %}">
-    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3z"/>
-    </svg>
-    <span>Kitab rəyləri</span>
-</a>
+            <a href="{% url 'reyler' %}">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3z"/>
+                </svg>
+                <span>Kitab rəyləri</span>
+            </a>
 
-<a href="{% url 'sayt_teklifleri' %}">
-    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5z"/>
-    </svg>
-    <span>Təklif və şikayətlər</span>
-</a>
-
-
+            <a href="{% url 'sayt_teklifleri' %}">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>Təklif və şikayətlər</span>
+            </a>
 
         </nav>
 
@@ -191,7 +189,7 @@
 
             {% if messages %}
                 {% for message in messages %}
-                    <div style="background:#e1f3e5;color:#216b38;padding:14px 20px;border-radius:10px;margin-bottom:20px;border:1px solid #b8dfc1;">
+                    <div class="dashboard-message">
                         ✓ {{ message }}
                     </div>
                 {% endfor %}
@@ -234,7 +232,6 @@
                     <span class="v">{{ janr_sayi }}</span>
                     <span class="d">Bazadakı ümumi janr sayı</span>
                 </div>
-                
 
             </div>
 
@@ -266,14 +263,13 @@
                                     <td>{{ kitab.muellif }}</td>
                                     <td>{{ kitab.janr }}</td>
                                     <td class="num">{{ kitab.sehife_sayi|default:"-" }}</td>
-<td>
-    {% if kitab.pdf_fayl %}
-        <span class="pill p-good">PDF mövcuddur</span>
-    {% else %}
-        <span class="pill p-bad">PDF yoxdur</span>
-    {% endif %}
-</td>
-
+                                    <td>
+                                        {% if kitab.pdf_fayl %}
+                                            <span class="pill p-good">PDF mövcuddur</span>
+                                        {% else %}
+                                            <span class="pill p-bad">PDF yoxdur</span>
+                                        {% endif %}
+                                    </td>
                                 </tr>
 
                             {% empty %}
@@ -287,24 +283,25 @@
             </div>
 
             <!-- SON FƏALİYYƏTLƏR -->
-            <div class="card" style="margin-top:24px;">
+            <div class="card dashboard-activity-card">
                 <h2>Son fəaliyyətlər</h2>
 
-                <div style="display:flex;flex-direction:column;gap:0;">
+                <div class="dashboard-activity-list">
                     {% for activity in son_fealiyyetler %}
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 4px;border-bottom:1px solid var(--line,#e5e7eb);">
+                        <div class="dashboard-activity-item">
 
-                            <div style="display:flex;align-items:center;gap:12px;">
-                                <span style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#e5eee7;color:#245c3b;font-size:18px;">✓</span>
-                                <span style="font-weight:500;">{{ activity.fealiyyet }}</span>
+                            <div class="dashboard-activity-info">
+                                <span class="dashboard-activity-icon">✓</span>
+                                <span class="dashboard-activity-text">{{ activity.fealiyyet }}</span>
                             </div>
 
-                            <span style="color:#7b817b;font-size:13px;white-space:nowrap;">
+                            <span class="dashboard-activity-date">
                                 {{ activity.tarix|date:"d.m.Y H:i" }}
                             </span>
+
                         </div>
                     {% empty %}
-                        <p style="color:#7b817b;padding:15px 4px;">
+                        <p class="dashboard-activity-empty">
                             Hələ heç bir fəaliyyət qeydə alınmayıb.
                         </p>
                     {% endfor %}
@@ -375,72 +372,7 @@
     </div>
 </div>
 
-<script src="{% static 'js/app.js' %}"></script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const kitabModal = document.getElementById("kitabModal");
-    const muellifModal = document.getElementById("muellifModal");
-    const janrModal = document.getElementById("janrModal");
-
-    const kitabAc = document.getElementById("kitabModalAc");
-    const kitabAc2 = document.getElementById("kitabModalAc2");
-    const muellifAc = document.getElementById("muellifModalAc");
-    const janrAc = document.getElementById("janrModalAc");
-
-    const kitabBagla = document.getElementById("kitabModalBagla");
-    const muellifBagla = document.getElementById("muellifModalBagla");
-    const janrBagla = document.getElementById("janrModalBagla");
-
-    if (kitabAc) {
-        kitabAc.addEventListener("click", function (e) {
-            e.preventDefault();
-            kitabModal.classList.add("active");
-        });
-    }
-
-    if (kitabAc2) {
-        kitabAc2.addEventListener("click", function (e) {
-            e.preventDefault();
-            kitabModal.classList.add("active");
-        });
-    }
-
-    if (muellifAc) {
-        muellifAc.addEventListener("click", function (e) {
-            e.preventDefault();
-            muellifModal.classList.add("active");
-        });
-    }
-
-    if (janrAc) {
-        janrAc.addEventListener("click", function (e) {
-            e.preventDefault();
-            janrModal.classList.add("active");
-        });
-    }
-
-    if (kitabBagla) {
-        kitabBagla.addEventListener("click", function () {
-            kitabModal.classList.remove("active");
-        });
-    }
-
-    if (muellifBagla) {
-        muellifBagla.addEventListener("click", function () {
-            muellifModal.classList.remove("active");
-        });
-    }
-
-    if (janrBagla) {
-        janrBagla.addEventListener("click", function () {
-            janrModal.classList.remove("active");
-        });
-    }
-
-});
-</script>
+<script src="{% static 'js/app.js' %}" defer></script>
 
 </body>
 </html>

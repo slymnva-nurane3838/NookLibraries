@@ -1,160 +1,48 @@
-
 {% extends 'sehifeler/base.html' %}
 
+{% block title %}Haqqımızda | Nook Libraries{% endblock %}
+
 {% block content %}
-
-<style>
-.about-page {
-    max-width: 1100px;
-    margin: 55px auto;
-    padding: 20px;
-    color: #294c35;
-}
-
-.about-hero {
-    background: #294c35;
-    color: #f3e9d5;
-    padding: 65px 35px;
-    border-radius: 18px;
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.about-hero h1 {
-    font-size: 36px;
-    margin-bottom: 18px;
-    color: #77b88e;
-}
-
-.about-hero p {
-    max-width: 750px;
-    margin: auto;
-    line-height: 1.9;
-    font-size: 16px;
-}
-
-.about-section {
-    background: #fffaf0;
-    padding: 30px;
-    border-radius: 15px;
-    margin-bottom: 25px;
-    border: 1px solid #e8dfcc;
-}
-
-.about-section h2 {
-    color: #294c35;
-    margin-bottom: 15px;
-    font-size: 23px;
-}
-
-.about-section p {
-    line-height: 1.9;
-    color: #555;
-}
-
-.about-features {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 20px;
-}
-
-.about-feature {
-    background: #f3e9d5;
-    padding: 20px;
-    border-radius: 12px;
-    line-height: 1.7;
-}
-
-.about-feature h3 {
-    color: #294c35;
-    margin-bottom: 8px;
-    font-size: 17px;
-}
-
-.about-slogan {
-    text-align: center;
-    color: #294c35;
-    font-size: 23px;
-    font-weight: bold;
-    padding: 25px 10px;
-}
-
-@media(max-width: 650px) {
-    .about-features {
-        grid-template-columns: 1fr;
-    }
-
-    .about-hero h1 {
-        font-size: 28px;
-    }
-}
-</style>
-
 <div class="about-page">
-
     <section class="about-hero">
         <h1>Haqqımızda</h1>
-        <p>
-            Nook Libraries kitabsevərləri bir araya gətirmək və
-            mütaliəni daha əlçatan etmək məqsədilə yaradılmış
-            onlayn kitabxanadır.
-        </p>
+        <p>Nook Libraries kitabsevərləri bir araya gətirmək və mütaliəni daha əlçatan etmək məqsədilə yaradılmış onlayn kitabxanadır.</p>
     </section>
 
     <section class="about-section">
         <h2>Nook Libraries haqqında</h2>
-        <p>
-            Platformamızda müxtəlif ölkələrin ədəbiyyat
-            nümunələrini kəşf edə, sevdiyiniz kitabları oxuya,
-            favoritlərinizə əlavə edə və öz oxu siyahınızı
-            yarada bilərsiniz.
-        </p>
+        <p>Platformamızda müxtəlif ölkələrin ədəbiyyat nümunələrini kəşf edə, sevdiyiniz kitabları oxuya, favoritlərinizə əlavə edə və öz oxu siyahınızı yarada bilərsiniz.</p>
     </section>
 
     <section class="about-section">
         <h2>Missiyamız</h2>
-        <p>
-            Məqsədimiz kitabları hər kəs üçün əlçatan etmək,
-            mütaliəyə marağı artırmaq və oxucular arasında
-            kitab mədəniyyətini inkişaf etdirməkdir.
-        </p>
+        <p>Məqsədimiz kitabları hər kəs üçün əlçatan etmək, mütaliəyə marağı artırmaq və oxucular arasında kitab mədəniyyətini inkişaf etdirməkdir.</p>
     </section>
 
     <section class="about-section">
         <h2>Nook Libraries ilə nələr edə bilərsiniz?</h2>
-
         <div class="about-features">
-
             <div class="about-feature">
                 <h3>Kitabları kəşf edin</h3>
-                Müxtəlif janrlarda və ədəbiyyat növlərində
-                kitablarla tanış olun.
+                Müxtəlif janrlarda və ədəbiyyat növlərində kitablarla tanış olun.
             </div>
-
             <div class="about-feature">
                 <h3>Favoritlərinizi seçin</h3>
                 Sevdiyiniz kitabları favoritlərinizə əlavə edin.
             </div>
-
             <div class="about-feature">
                 <h3>Oxu siyahısı yaradın</h3>
                 Oxumaq istədiyiniz kitabları bir yerə toplayın.
             </div>
-
             <div class="about-feature">
                 <h3>Fikirlərinizi paylaşın</h3>
-                Kitabları qiymətləndirin və digər oxucuların
-                rəyləri ilə tanış olun.
+                Kitabları qiymətləndirin və digər oxucuların rəyləri ilə tanış olun.
             </div>
-
         </div>
     </section>
 
     <div class="about-slogan">
         Nook Libraries — Oxu, kəşf et, paylaş!
     </div>
-
 </div>
-
 {% endblock %}

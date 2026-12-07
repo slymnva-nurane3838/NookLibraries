@@ -1,270 +1,101 @@
 
-(function () {
-    var root = document.documentElement;
-    var appName = document.body.dataset.app || 'app';
-    var key = 'theme-' + appName;
+document.addEventListener('DOMContentLoaded', function () {
+    const dropdown = document.querySelector('.profile-dropdown');
+    const toggle = document.getElementById('profileToggle');
 
-    // Səhifə açılarkən rejimi yaddaşdan götür
-    try {
-        var savedTheme = localStorage.getItem(key);
+    if (!dropdown || !toggle) return;
 
-        if (savedTheme) {
-            root.dataset.theme = savedTheme;
-        } else {
-            root.dataset.theme = 'light';
-        }
-    } catch (e) {
-        root.dataset.theme = 'light';
-    }
+    toggle.addEventListener('click', function (event) {
+        event.stopPropagation();
 
-    // Dark Mode / Light Mode düyməsi
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+        dropdown.classList.toggle('open');
 
-        button.addEventListener('click', function () {
-
-            var currentTheme = root.dataset.theme || 'light';
-
-            var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-            root.dataset.theme = newTheme;
-
-            try {
-                localStorage.setItem(key, newTheme);
-            } catch (e) {}
-
-        });
-
-    });
-
-    // Mobil menyu
-    document.querySelectorAll('[data-burger]').forEach(function (button) {
-
-        button.addEventListener('click', function () {
-            document.body.classList.toggle('nav-open');
-        });
-
+        toggle.setAttribute(
+            'aria-expanded',
+            dropdown.classList.contains('open')
+        );
     });
 
     document.addEventListener('click', function (event) {
-
-        if (
-            document.body.classList.contains('nav-open') &&
-            !event.target.closest('.sb,[data-burger]')
-        ) {
-            document.body.classList.remove('nav-open');
+        if (!dropdown.contains(event.target)) {
+            dropdown.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
         }
-
     });
 
-    // Cədvəl axtarışı və filtr
-    document.querySelectorAll('[data-table]').forEach(function (table) {
-
-        var id = table.dataset.table;
-        var search = document.querySelector('[data-search="' + id + '"]');
-        var chips = document.querySelectorAll('[data-chip="' + id + '"]');
-        var status = 'all';
-
-        function runFilter() {
-
-            var value = (search && search.value || '').toLowerCase();
-
-            table.querySelectorAll('tbody tr').forEach(function (row) {
-
-                var matches =
-                    (!value || row.textContent.toLowerCase().indexOf(value) > -1) &&
-                    (status === 'all' || row.dataset.status === status);
-
-                row.hidden = !matches;
-
-            });
-
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            dropdown.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
         }
-
-        if (search) {
-            search.addEventListener('input', runFilter);
-        }
-
-        chips.forEach(function (chip) {
-
-            chip.addEventListener('click', function () {
-
-                chips.forEach(function (item) {
-                    item.setAttribute('aria-pressed', 'false');
-                });
-
-                chip.setAttribute('aria-pressed', 'true');
-
-                status = chip.dataset.value;
-
-                runFilter();
-
-            });
-
-        });
-
-        table.querySelectorAll('th[data-sort]').forEach(function (th) {
-
-            th.addEventListener('click', function () {
-
-                var index = [].indexOf.call(th.parentNode.children, th);
-                var tbody = table.querySelector('tbody');
-                var rows = [].slice.call(tbody.rows);
-
-                var direction = th.dataset.dir === 'asc' ? -1 : 1;
-
-                th.dataset.dir = direction === 1 ? 'asc' : 'desc';
-
-                rows.sort(function (a, b) {
-
-                    var x = a.cells[index].dataset.v || a.cells[index].textContent;
-                    var y = b.cells[index].dataset.v || b.cells[index].textContent;
-
-                    var nx = parseFloat(x);
-                    var ny = parseFloat(y);
-
-                    return (
-                        isNaN(nx) || isNaN(ny)
-                            ? x.localeCompare(y)
-                            : nx - ny
-                    ) * direction;
-
-                });
-
-                rows.forEach(function (row) {
-                    tbody.appendChild(row);
-                });
-
-            });
-
-        });
-
     });
+});
 
-    // Hamısını seç
-    document.querySelectorAll('[data-all]').forEach(function (checkbox) {
 
-        checkbox.addEventListener('change', function () {
 
-            checkbox.closest('table')
-                .querySelectorAll('tbody input[type=checkbox]')
-                .forEach(function (item) {
-                    item.checked = checkbox.checked;
-                });
+/* ==============================
+   DASHBOARD MODAL PƏNCƏRƏLƏRİ
+============================== */
 
+document.addEventListener("DOMContentLoaded", function () {
+
+    const kitabModal = document.getElementById("kitabModal");
+    const muellifModal = document.getElementById("muellifModal");
+    const janrModal = document.getElementById("janrModal");
+
+    const kitabAc = document.getElementById("kitabModalAc");
+    const kitabAc2 = document.getElementById("kitabModalAc2");
+    const muellifAc = document.getElementById("muellifModalAc");
+    const janrAc = document.getElementById("janrModalAc");
+
+    const kitabBagla = document.getElementById("kitabModalBagla");
+    const muellifBagla = document.getElementById("muellifModalBagla");
+    const janrBagla = document.getElementById("janrModalBagla");
+
+    if (kitabAc && kitabModal) {
+        kitabAc.addEventListener("click", function (e) {
+            e.preventDefault();
+            kitabModal.classList.add("active");
         });
-
-    });
-
-    // Tablar
-    document.querySelectorAll('[data-tabs]').forEach(function (wrapper) {
-
-        var buttons = wrapper.querySelectorAll('.tabs button');
-        var panels = wrapper.querySelectorAll('[data-panel]');
-
-        buttons.forEach(function (button, index) {
-
-            button.addEventListener('click', function () {
-
-                buttons.forEach(function (item) {
-                    item.setAttribute('aria-selected', 'false');
-                });
-
-                button.setAttribute('aria-selected', 'true');
-
-                panels.forEach(function (panel, panelIndex) {
-                    panel.hidden = panelIndex !== index;
-                });
-
-            });
-
-        });
-
-    });
-
-    // Toggle düymələri
-    document.querySelectorAll('.tg').forEach(function (toggle) {
-
-        toggle.addEventListener('click', function () {
-
-            toggle.setAttribute(
-                'aria-checked',
-                toggle.getAttribute('aria-checked') === 'true' ? 'false' : 'true'
-            );
-
-        });
-
-    });
-
-    // Demo formalar
-    document.querySelectorAll('form[data-demo]').forEach(function (form) {
-
-        form.addEventListener('submit', function (event) {
-
-            event.preventDefault();
-
-            var button = form.querySelector('[type=submit]');
-
-            if (button) {
-
-                var oldText = button.textContent;
-
-                button.textContent = 'Saved';
-
-                setTimeout(function () {
-                    button.textContent = oldText;
-                }, 1400);
-
-            }
-
-        });
-
-    });
-
-})();
-
-
-// MODALLAR
-document.addEventListener('DOMContentLoaded', function () {
-
-    function modalQur(openId, modalId, closeId) {
-
-        var openButton = document.getElementById(openId);
-        var modal = document.getElementById(modalId);
-        var closeButton = document.getElementById(closeId);
-
-        if (!modal) return;
-
-        if (openButton) {
-
-            openButton.addEventListener('click', function (event) {
-                event.preventDefault();
-                modal.classList.add('active');
-            });
-
-        }
-
-        if (closeButton) {
-
-            closeButton.addEventListener('click', function () {
-                modal.classList.remove('active');
-            });
-
-        }
-
-        modal.addEventListener('click', function (event) {
-
-            if (event.target === modal) {
-                modal.classList.remove('active');
-            }
-
-        });
-
     }
 
-    modalQur('muellifModalAc', 'muellifModal', 'muellifModalBagla');
+    if (kitabAc2 && kitabModal) {
+        kitabAc2.addEventListener("click", function (e) {
+            e.preventDefault();
+            kitabModal.classList.add("active");
+        });
+    }
 
-    modalQur('janrModalAc', 'janrModal', 'janrModalBagla');
+    if (muellifAc && muellifModal) {
+        muellifAc.addEventListener("click", function (e) {
+            e.preventDefault();
+            muellifModal.classList.add("active");
+        });
+    }
 
-    modalQur('kitabModalAc', 'kitabModal', 'kitabModalBagla');
+    if (janrAc && janrModal) {
+        janrAc.addEventListener("click", function (e) {
+            e.preventDefault();
+            janrModal.classList.add("active");
+        });
+    }
+
+    if (kitabBagla && kitabModal) {
+        kitabBagla.addEventListener("click", function () {
+            kitabModal.classList.remove("active");
+        });
+    }
+
+    if (muellifBagla && muellifModal) {
+        muellifBagla.addEventListener("click", function () {
+            muellifModal.classList.remove("active");
+        });
+    }
+
+    if (janrBagla && janrModal) {
+        janrBagla.addEventListener("click", function () {
+            janrModal.classList.remove("active");
+        });
+    }
 
 });
